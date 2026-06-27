@@ -1,0 +1,6 @@
+[
+  {"id":"c1","name":"MedCenter Toshkent","city":"Toshkent","plan":"enterprise","patientsCount":248,"doctorsCount":3,"monthlyRevenue":4200000,"status":"active","joinedDate":"2024-01-15","adminEmail":"admin@medcenter.uz"},
+  {"id":"c2","name":"Salomatlik Klinikasi","city":"Samarqand","plan":"pro","patientsCount":142,"doctorsCount":2,"monthlyRevenue":2800000,"status":"active","joinedDate":"2024-03-10","adminEmail":"admin@salomatlik.uz"},
+  {"id":"c3","name":"Shifo Plus","city":"Buxoro","plan":"starter","patientsCount":87,"doctorsCount":2,"monthlyRevenue":1100000,"status":"active","joinedDate":"2024-06-01","adminEmail":"admin@shifoplus.uz"},
+  {"id":"c4","name":"Andijon Med","city":"Andijon","plan":"pro","patientsCount":195,"doctorsCount":4,"monthlyRevenue":3600000,"status":"inactive","joinedDate":"2023-11-20","adminEmail":"admin@andmed.uz"}
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id":"LAB001","testName":"Umumiy qon tahlili","patientId":"P001","patientName":"Alisher Xasanov",
+    "doctorId":"D001","doctorName":"Dr. Mirzo Toshmatov","requestDate":"2026-06-25","completedDate":"2026-06-26",
+    "status":"completed","category":"Gematologiya",
+    "results":[
+      {"name":"Gemoglobin","value":"14.2","unit":"g/dL","normalRange":"13.5–17.5","flag":"normal"},
+      {"name":"Eritrositlar","value":"5.1","unit":"10¹²/L","normalRange":"4.5–5.5","flag":"normal"},
+      {"name":"Leykotsitlar","value":"11.8","unit":"10⁹/L","normalRange":"4.0–11.0","flag":"high"},
+      {"name":"Trombositlar","value":"210","unit":"10⁹/L","normalRange":"150–400","flag":"normal"}
+    ]
+  },
+  {
+    "id":"LAB002","testName":"Qon shakari (glyukoza)","patientId":"P002","patientName":"Malika Yusupova",
+    "doctorId":"D002","doctorName":"Dr. Shaxlo Raximova","requestDate":"2026-06-26","completedDate":null,
+    "status":"pending","category":"Biokimyo","results":[]
+  },
+  {
+    "id":"LAB003","testName":"Umumiy siydik tahlili","patientId":"P003","patientName":"Bobur Karimov",
+    "doctorId":"D001","doctorName":"Dr. Mirzo Toshmatov","requestDate":"2026-06-26","completedDate":null,
+    "status":"in-progress","category":"Urologiya","results":[]
+  },
+  {
+    "id":"LAB004","testName":"Tiroid gormonlari (T3/T4/TTG)","patientId":"P004","patientName":"Nodira Hasanova",
+    "doctorId":"D003","doctorName":"Dr. Jasur Nazarov","requestDate":"2026-06-24","completedDate":"2026-06-25",
+    "status":"completed","category":"Endokrinologiya",
+    "results":[
+      {"name":"T3","value":"1.8","unit":"nmol/L","normalRange":"1.2–2.7","flag":"normal"},
+      {"name":"T4","value":"62","unit":"nmol/L","normalRange":"60–160","flag":"normal"},
+      {"name":"TTG","value":"0.18","unit":"mIU/L","normalRange":"0.4–4.0","flag":"low"}
+    ]
+  },
+  {
+    "id":"LAB005","testName":"Lipid profili","patientId":"P005","patientName":"Sardor Toshev",
+    "doctorId":"D002","doctorName":"Dr. Shaxlo Raximova","requestDate":"2026-06-27","completedDate":null,
+    "status":"pending","category":"Biokimyo","results":[]
+  },
+  {
+    "id":"LAB006","testName":"Jigar fermentlari (AST/ALT)","patientId":"P006","patientName":"Dilnoza Ergasheva",
+    "doctorId":"D004","doctorName":"Dr. Otabek Yunusov","requestDate":"2026-06-25","completedDate":"2026-06-26",
+    "status":"completed","category":"Biokimyo",
+    "results":[
+      {"name":"AST","value":"28","unit":"U/L","normalRange":"10–40","flag":"normal"},
+      {"name":"ALT","value":"52","unit":"U/L","normalRange":"7–40","flag":"high"},
+      {"name":"Bilirubin","value":"14","unit":"μmol/L","normalRange":"5–21","flag":"normal"}
+    ]
+  },
+  {
+    "id":"LAB007","testName":"Koagulogramma","patientId":"P007","patientName":"Akbar Mirzayev",
+    "doctorId":"D001","doctorName":"Dr. Mirzo Toshmatov","requestDate":"2026-06-27","completedDate":null,
+    "status":"in-progress","category":"Gematologiya","results":[]
+  },
+  {
+    "id":"LAB008","testName":"Rentgen — o'pka","patientId":"P008","patientName":"Zulfiya Nazarova",
+    "doctorId":"D005","doctorName":"Dr. Kamola Xoliqova","requestDate":"2026-06-23","completedDate":"2026-06-24",
+    "status":"completed","category":"Radiologiya",
+    "results":[
+      {"name":"O'pka holati","value":"Normal","unit":"","normalRange":"Normal","flag":"normal"}
+    ]
+  },
+  {
+    "id":"LAB009","testName":"EKG","patientId":"P009","patientName":"Ulugbek Razzaqov",
+    "doctorId":"D006","doctorName":"Dr. Bahodir Sodiqov","requestDate":"2026-06-27","completedDate":null,
+    "status":"pending","category":"Kardiologiya","results":[]
+  },
+  {
+    "id":"LAB010","testName":"C-reaktiv oqsil (CRP)","patientId":"P010","patientName":"Feruza Hamidova",
+    "doctorId":"D003","doctorName":"Dr. Jasur Nazarov","requestDate":"2026-06-26","completedDate":"2026-06-27",
+    "status":"completed","category":"Immunologiya",
+    "results":[
+      {"name":"CRP","value":"42","unit":"mg/L","normalRange":"<10","flag":"high"}
+    ]
+  }
+]

@@ -1,0 +1,816 @@
+{
+  "common": {
+    "appName": "DemoClinic",
+    "tagline": "Modern Clinic Management System",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "filter": "Filter",
+    "back": "Back",
+    "next": "Next",
+    "yes": "Yes",
+    "no": "No",
+    "view": "View",
+    "close": "Close",
+    "confirm": "Confirm",
+    "status": "Status",
+    "actions": "Actions",
+    "noData": "No data found",
+    "total": "Total"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "patients": "Patients",
+    "appointments": "Appointments",
+    "doctors": "Doctors",
+    "billing": "Billing",
+    "inventory": "Inventory",
+    "reports": "Reports",
+    "settings": "Settings",
+    "logout": "Logout",
+    "profile": "Profile",
+    "features": "Features",
+    "howItWorks": "How it works",
+    "modules": "Modules",
+    "pricing": "Pricing",
+    "login": "Sign In",
+    "home": "Home",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More"
+  },
+  "hero": {
+    "badge": "Multi-Tenant SaaS CRM — Built for Clinics",
+    "title1": "Take your",
+    "title2": "clinic",
+    "title3": "to the",
+    "title4": "next level",
+    "subtitle": "From patients to payments — everything in one place. Real-time, secure, multilingual.",
+    "getStarted": "Get Started",
+    "watchDemo": "Watch Demo",
+    "scrollDown": "Scroll",
+    "urlBar": "democlinic.vercel.app/dashboard",
+    "todayPatients": "Today's Patients",
+    "pendingAppts": "Pending Appointments",
+    "revenue": "Monthly Revenue",
+    "activeDoctors": "Active Doctors",
+    "badgeHipaa": "HIPAA Compliant",
+    "badgeRealtime": "Real-time Updates",
+    "badgeLang": "3 Languages",
+    "demoStatus0": "Confirmed",
+    "demoStatus1": "Pending",
+    "demoStatus2": "Completed"
+  },
+  "marquee": {
+    "item1": "HIPAA & GDPR Compliant",
+    "item2": "Real-time Dashboard",
+    "item3": "Uzbek · English · العربية",
+    "item4": "Payme & Click Integration",
+    "item5": "SMS & WhatsApp Reminders",
+    "item6": "Multi-Tenant Architecture",
+    "item7": "API-First Design",
+    "item8": "Electronic Health Records",
+    "item9": "99.9% Uptime",
+    "item10": "Built for Uzbekistan"
+  },
+  "stats": {
+    "badge": "Real numbers",
+    "title": "The system runs reliably",
+    "trend1": "+18% this month",
+    "trend2": "7 specializations",
+    "trend3": "+23% growth",
+    "trend4": "24/7 service",
+    "statsPatients": "Active Patients",
+    "statsDoctors": "Doctors",
+    "statsAppointments": "Monthly Appointments",
+    "statsUptime": "Uptime"
+  },
+  "features": {
+    "badge": "Why DemoClinic?",
+    "title": "Powerful tools for",
+    "titleHighlight": "your clinic",
+    "subtitle": "Every module is built based on real clinic needs. Paper-free — fully digital.",
+    "learnMore": "Learn more",
+    "items": {
+      "0": {
+        "tag": "CRM Core",
+        "title": "360° Patient View",
+        "desc": "Complete medical history, appointments, prescriptions and payments in one place. Nothing gets lost."
+      },
+      "1": {
+        "tag": "Scheduling",
+        "title": "Smart Appointment System",
+        "desc": "Online booking, SMS/WhatsApp reminders, calendar view and real-time status updates."
+      },
+      "2": {
+        "tag": "Clinical",
+        "title": "Electronic Prescription (EHR)",
+        "desc": "Doctors digitally sign diagnoses, service orders and prescriptions. Lab tests sent automatically."
+      },
+      "3": {
+        "tag": "Billing",
+        "title": "Fast Payment & POS",
+        "desc": "Payme, Click, Uzcard, Humo and cash payments. Automatic receipts and financial reports."
+      },
+      "4": {
+        "tag": "Analytics",
+        "title": "Real-time Analytics",
+        "desc": "Daily, monthly and annual clinic statistics. Revenue, patient flow and doctor performance."
+      },
+      "5": {
+        "tag": "Multi-tenant",
+        "title": "Multilingual & Multi-branch",
+        "desc": "Uzbek, English, Arabic. Multi-tenant: multiple clinics operate independently in one system."
+      }
+    }
+  },
+  "howItWorks": {
+    "badge": "Business flow",
+    "title": "How does",
+    "titleHighlight": "it work?",
+    "subtitle": "From patient to payment — 4 simple steps. No confusion.",
+    "trustCount": "1,250+",
+    "trustText": "patients already using it",
+    "steps": {
+      "0": {
+        "step": "01",
+        "title": "Patient registers",
+        "desc": "Via website or reception. Personal information, medical history and contact details entered once."
+      },
+      "1": {
+        "step": "02",
+        "title": "Books an appointment",
+        "desc": "Online or manually. Doctor, time and service type selected. Confirmation via SMS and WhatsApp."
+      },
+      "2": {
+        "step": "03",
+        "title": "Doctor sees patient",
+        "desc": "Vitals entry, diagnosis, prescription and lab orders. All data saved to patient's EHR."
+      },
+      "3": {
+        "step": "04",
+        "title": "Payment & completion",
+        "desc": "Cashier confirms services, accepts payment. Electronic receipt and follow-up reminder sent."
+      }
+    }
+  },
+  "comparison": {
+    "badge": "See the difference",
+    "title": "Old way vs",
+    "titleHighlight": "DemoClinic",
+    "subtitle": "How does your clinic operate today? What changes with our system?",
+    "before": "Old way",
+    "after": "With DemoClinic",
+    "beforeItems": {
+      "0": "Paper cards and notebooks",
+      "1": "Appointment booking by phone",
+      "2": "No reminders — patients forget",
+      "3": "Billing calculated manually",
+      "4": "Doctor searches for patient info",
+      "5": "Reports take hours to prepare"
+    },
+    "afterItems": {
+      "0": "Digital EHR — access from anywhere",
+      "1": "Online booking — 24/7 automatic",
+      "2": "SMS & WhatsApp reminders",
+      "3": "Automatic invoicing & receipts",
+      "4": "One click — complete patient profile",
+      "5": "Real-time dashboard — instant"
+    },
+    "cta": "See pricing to switch today"
+  },
+  "modules": {
+    "badge": "Complete ecosystem",
+    "title": "All",
+    "titleHighlight": "modules",
+    "titleSuffix": "in one place",
+    "subtitle": "Enable the modules you need for your clinic size. No overpaying.",
+    "addonsLabel": "Additional modules",
+    "items": {
+      "0": {
+        "label": "CRM & Patients",
+        "desc": "360° patient profile & portal"
+      },
+      "1": {
+        "label": "Appointments & Reception",
+        "desc": "Calendar, online booking, check-in"
+      },
+      "2": {
+        "label": "Doctor EHR",
+        "desc": "Diagnosis, prescriptions, lab orders"
+      },
+      "3": {
+        "label": "Billing & POS",
+        "desc": "Payments, receipts, insurance"
+      },
+      "4": {
+        "label": "Inventory & Pharmacy",
+        "desc": "Drug stock, expiration alerts"
+      },
+      "5": {
+        "label": "HR & Payroll",
+        "desc": "Staff, schedules, KPI"
+      },
+      "6": {
+        "label": "Finance & Reports",
+        "desc": "Cash flow, debts, revenue"
+      },
+      "7": {
+        "label": "AI Analytics",
+        "desc": "Forecasts, trends, recommendations"
+      }
+    },
+    "addons": {
+      "0": {
+        "label": "Notification Engine",
+        "desc": "SMS, WhatsApp, Email, Push"
+      },
+      "1": {
+        "label": "White Label",
+        "desc": "Your branding and domain"
+      },
+      "2": {
+        "label": "Audit & Compliance",
+        "desc": "HIPAA, GDPR, full logs"
+      },
+      "3": {
+        "label": "Lab Integration",
+        "desc": "Results auto-sync to EHR"
+      }
+    }
+  },
+  "integrations": {
+    "badge": "Integrations",
+    "title": "Connected with your",
+    "titleHighlight": "favorite apps",
+    "subtitle": "Full integration with payment systems, messaging and external services.",
+    "apiNote": "Connect to any system via API"
+  },
+  "testimonials": {
+    "badge": "Client testimonials",
+    "title": "What do",
+    "titleHighlight": "they say?",
+    "subtitle": "Leading clinics in Uzbekistan are already working with DemoClinic.",
+    "items": {
+      "0": {
+        "name": "Dr. Alisher Karimov",
+        "role": "Cardiologist, Tashkent Heart Center",
+        "tag": "EHR System",
+        "quote": "DemoClinic completely transformed our clinic. Thanks to the EHR system, I can dedicate more time to patients. Paperwork reduced by 80%."
+      },
+      "1": {
+        "name": "Nodira Hasanova",
+        "role": "Clinic Director, MedPlus",
+        "tag": "Multi-tenant",
+        "quote": "I can manage 3 branches from one panel. Multi-tenant architecture is the most important feature for business. Our revenue increased by 35%."
+      },
+      "2": {
+        "name": "Jahongir Toshmatov",
+        "role": "Chief Doctor, Salomatlik Clinic",
+        "tag": "Appointment System",
+        "quote": "The appointment system delighted our patients. Waiting time reduced by 40%. No-shows almost disappeared thanks to SMS reminders."
+      }
+    }
+  },
+  "pricing": {
+    "badge": "Pricing",
+    "title": "Pricing that fits",
+    "titleHighlight": "your clinic",
+    "subtitle": "Cancel anytime. No hidden fees.",
+    "period": "/mo",
+    "popular": "Most Popular",
+    "getStarted": "Get Started",
+    "included": "What's included:",
+    "bottomNote": "All prices in USD. Special pricing available for Uzbekistan market.",
+    "contact": "Contact us",
+    "plans": {
+      "0": {
+        "name": "Starter",
+        "desc": "For small clinics",
+        "features": {
+          "0": "1 branch",
+          "1": "3 doctors",
+          "2": "Patients & Appointments",
+          "3": "Basic billing",
+          "4": "SMS reminders (100/mo)",
+          "5": "Email support"
+        },
+        "notIncluded": {
+          "0": "Lab integration",
+          "1": "Telemedicine",
+          "2": "API access"
+        }
+      },
+      "1": {
+        "name": "Professional",
+        "desc": "For growing clinics",
+        "features": {
+          "0": "3 branches",
+          "1": "15 doctors",
+          "2": "Full EHR system",
+          "3": "Billing & POS",
+          "4": "SMS (500/mo) + WhatsApp",
+          "5": "Lab integration",
+          "6": "Telemedicine",
+          "7": "Analytics dashboard",
+          "8": "Phone support"
+        },
+        "notIncluded": {
+          "0": "White Label",
+          "1": "Unlimited API"
+        }
+      },
+      "2": {
+        "name": "Enterprise",
+        "desc": "For large organizations",
+        "features": {
+          "0": "Unlimited branches",
+          "1": "Unlimited doctors",
+          "2": "All modules",
+          "3": "White Label & Custom domain",
+          "4": "Unlimited SMS + WhatsApp",
+          "5": "API access (Swagger)",
+          "6": "SSO / MFA",
+          "7": "99.9% SLA",
+          "8": "Dedicated manager",
+          "9": "HIPAA / GDPR certificate"
+        },
+        "notIncluded": {}
+      }
+    }
+  },
+  "cta": {
+    "badge": "Start free — 14 day trial",
+    "title": "Digitize your clinic",
+    "titleHighlight": "today",
+    "subtitle": "No credit card required. Try free for 14 days. Cancel anytime.",
+    "primaryBtn": "Start for free",
+    "secondaryBtn": "Request demo",
+    "trust0": "Free setup",
+    "trust1": "Import assistance",
+    "trust2": "24/7 support",
+    "trust3": "Data is secure"
+  },
+  "footer": {
+    "description": "Multi-SaaS CRM system for modern clinics.",
+    "copyright": "All rights reserved.",
+    "systemStatus": "All systems operational",
+    "madeIn": "Made in Uzbekistan",
+    "cat0": "Product",
+    "cat1": "Company",
+    "cat2": "Support",
+    "cat3": "Legal",
+    "links": {
+      "product": {
+        "0": "Features",
+        "1": "Modules",
+        "2": "Pricing",
+        "3": "Roadmap"
+      },
+      "company": {
+        "0": "About us",
+        "1": "Blog",
+        "2": "Careers",
+        "3": "Press"
+      },
+      "support": {
+        "0": "Documentation",
+        "1": "API Docs",
+        "2": "Support",
+        "3": "Status"
+      },
+      "legal": {
+        "0": "Privacy",
+        "1": "Terms",
+        "2": "GDPR",
+        "3": "Cookies"
+      }
+    }
+  },
+  "auth": {
+    "login": "Sign In",
+    "email": "Email address",
+    "password": "Password",
+    "loginButton": "Sign In",
+    "forgotPassword": "Forgot password?",
+    "loginTitle": "Sign in to your account",
+    "loginSubtitle": "Welcome to Clinic Management System",
+    "demoCredentials": "Demo credentials",
+    "rememberMe": "Remember me",
+    "autoFill": "Click to auto-fill",
+    "support": "Having trouble?",
+    "contactSupport": "Contact support",
+    "loading": "Signing in...",
+    "brandTitle": "Manage your clinic smartly",
+    "brandSubtitle": "From patients to payments — everything in one place. Real-time, secure, multilingual.",
+    "securityNote": "HIPAA & GDPR compliant — your data is secure",
+    "roles": {
+      "0": "Super Admin",
+      "1": "Doctor",
+      "2": "Receptionist"
+    },
+    "sideStatLabels": {
+      "0": "Active patients",
+      "1": "Monthly appts",
+      "2": "Uptime",
+      "3": "Security"
+    },
+    "roleLabels": {
+      "0": "Super Admin",
+      "1": "Doctor",
+      "2": "Receptionist",
+      "3": "Nurse",
+      "4": "Pharmacist",
+      "5": "Lab Technician"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back",
+    "todayPatients": "Today's Patients",
+    "pendingAppointments": "Pending Appointments",
+    "monthlyRevenue": "Monthly Revenue",
+    "activeDoctors": "Active Doctors",
+    "recentAppointments": "Recent Appointments",
+    "quickStats": "Quick Stats",
+    "activityFeed": "Activity Feed",
+    "upcomingToday": "Upcoming Today",
+    "overview": "Overview",
+    "recentPatients": "Recent Patients",
+    "todaySchedule": "Today's Schedule",
+    "weeklyVisits": "Weekly Visits",
+    "allClinics": "All Clinics",
+    "superAdminOnly": "This page is for Super Admin only",
+    "roles": {
+      "super-admin": "Super Admin",
+      "clinic-admin": "Clinic Admin",
+      "doctor": "Doctor"
+    },
+    "switchRole": "Switch Role (Demo)",
+    "live": "Live",
+    "viewAll": "View all",
+    "urgentBadge": "urgent",
+    "vsLastWeek": "vs last week",
+    "vsLastMonth": "vs last month",
+    "availability": "availability",
+    "som": "UZS",
+    "yearsOld": "y.o.",
+    "minLabel": "min",
+    "todayStatus": "Today's status",
+    "countSuffix": "",
+    "doctorName": "Dr. Mahmudov",
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "no_show": "No show"
+    },
+    "apptType": {
+      "consultation": "Consultation",
+      "followup": "Follow-up",
+      "checkup": "Check-up",
+      "emergency": "Emergency"
+    },
+    "patientActive": "Active",
+    "patientInactive": "Inactive",
+    "progressConfirmed": "Confirmed",
+    "progressPending": "Pending",
+    "progressCompleted": "Completed",
+    "nav": {
+      "dashboard": "Dashboard",
+      "patients": "Patients",
+      "appointments": "Appointments",
+      "doctors": "Doctors",
+      "billing": "Billing",
+      "pharmacy": "Pharmacy",
+      "lab": "Laboratory",
+      "admin": "All Clinics",
+      "settings": "Settings"
+    }
+  },
+  "patients": {
+    "title": "Patients",
+    "addPatient": "Add Patient",
+    "editPatient": "Edit Patient",
+    "deletePatient": "Delete Patient",
+    "searchPlaceholder": "Search by name, phone or ID...",
+    "name": "Full Name",
+    "phone": "Phone",
+    "email": "Email",
+    "age": "Age",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "birthDate": "Date of Birth",
+    "address": "Address",
+    "bloodType": "Blood Type",
+    "lastVisit": "Last Visit",
+    "nextAppointment": "Next Appointment",
+    "totalVisits": "Total Visits",
+    "medicalHistory": "Medical History",
+    "allergies": "Allergies",
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "subtitle": "All patients list",
+    "totalPatients": "Total patients",
+    "thisMonth": "This month visits",
+    "all": "All",
+    "columnPatient": "Patient",
+    "columnPhone": "Phone",
+    "columnAgeGender": "Age / Gender",
+    "columnBlood": "Blood Type",
+    "columnLastVisit": "Last Visit",
+    "columnStatus": "Status",
+    "columnActions": "Actions",
+    "view": "View",
+    "yearsOld": "y.o.",
+    "addedSuccess": "Patient added successfully",
+    "noData": "No patients found",
+    "noDataHint": "Try a different search",
+    "errorRequired": "This field is required",
+    "errorNameMin": "Name must be at least 2 characters",
+    "errorPhone": "Invalid phone number format",
+    "errorEmail": "Invalid email format",
+    "errorAge": "Age must be between 1 and 120"
+  },
+  "appointments": {
+    "title": "Appointments",
+    "addAppointment": "Add Appointment",
+    "editAppointment": "Edit Appointment",
+    "searchPlaceholder": "Search by patient or doctor...",
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "date": "Date",
+    "time": "Time",
+    "duration": "Duration",
+    "type": "Type",
+    "notes": "Notes",
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled",
+      "completed": "Completed",
+      "no_show": "No Show"
+    },
+    "types": {
+      "consultation": "Consultation",
+      "followup": "Follow-up",
+      "checkup": "Check-up",
+      "emergency": "Emergency"
+    },
+    "subtitle": "All appointments",
+    "all": "All",
+    "noData": "No appointments found",
+    "noDataHint": "Try a different filter or search",
+    "minutes": "min",
+    "newAppointment": "New Appointment",
+    "notesPlaceholder": "Additional information...",
+    "cancel": "Cancel",
+    "save": "Save",
+    "addedSuccess": "Appointment added successfully",
+    "errorRequired": "This field is required",
+    "errorPastDate": "Cannot select a past date"
+  },
+  "doctors": {
+    "title": "Doctors",
+    "addDoctor": "Add Doctor",
+    "searchPlaceholder": "Search by name or specialization...",
+    "name": "Full Name",
+    "specialization": "Specialization",
+    "experience": "Experience",
+    "phone": "Phone",
+    "email": "Email",
+    "schedule": "Schedule",
+    "patients": "Patients",
+    "rating": "Rating",
+    "viewProfile": "View Profile",
+    "yearsExp": "years experience",
+    "totalPatients": "Total Patients",
+    "status": {
+      "available": "Available",
+      "busy": "Busy",
+      "off": "Off Duty"
+    },
+    "subtitle": "Clinic medical team",
+    "totalDoctors": "Total doctors",
+    "patientUnit": "patients",
+    "workSchedule": "Work schedule"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Clinic and profile settings",
+    "clinicTab": "Clinic",
+    "profileTab": "Profile",
+    "clinicName": "Clinic name",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "workStart": "Work start",
+    "workEnd": "Work end",
+    "workDays": "Work days",
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Saved successfully",
+    "fullName": "Full name",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "changePassword": "Change password",
+    "passwordMismatch": "Passwords do not match",
+    "days": {
+      "mo": "Mo",
+      "tu": "Tu",
+      "we": "We",
+      "th": "Th",
+      "fr": "Fr",
+      "sa": "Sa",
+      "su": "Su"
+    }
+  },
+  "billing": {
+    "title": "Billing",
+    "addInvoice": "Add Invoice",
+    "invoiceNo": "Invoice No",
+    "patient": "Patient",
+    "amount": "Amount",
+    "date": "Date",
+    "paymentMethod": "Payment Method",
+    "totalRevenue": "Total Revenue",
+    "markAsPaid": "Mark as Paid",
+    "invoiceDetails": "Invoice Details",
+    "items": "Services",
+    "subtotal": "Total",
+    "status": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "overdue": "Overdue",
+      "cancelled": "Cancelled"
+    },
+    "methods": {
+      "cash": "Cash",
+      "payme": "Payme",
+      "click": "Click",
+      "card": "Card",
+      "insurance": "Insurance"
+    },
+    "subtitle": "Invoices & payments",
+    "createInvoice": "Create invoice",
+    "all": "All",
+    "columnInvoice": "Invoice No",
+    "columnStatus": "Status",
+    "columnDueDate": "Due date",
+    "view": "View",
+    "noData": "No invoices found",
+    "noDataHint": "Change filter",
+    "paidConfirmed": "Paid",
+    "markedSuccess": "Payment marked successfully",
+    "currencyUnit": "UZS"
+  },
+  "pharmacy": {
+    "title": "Pharmacy",
+    "addMedication": "Add Medication",
+    "search": "Search medication...",
+    "all": "All",
+    "totalMeds": "Total Medications",
+    "lowStock": "Low Stock",
+    "expiringSoon": "Expiring Soon",
+    "totalValue": "Total Value",
+    "name": "Name",
+    "category": "Category",
+    "stock": "Stock",
+    "unit": "Unit",
+    "price": "Price",
+    "supplier": "Supplier",
+    "expiry": "Expiry",
+    "status": "Status",
+    "inStock": "In Stock",
+    "lowStockBadge": "Low",
+    "outOfStock": "Out of Stock",
+    "subtitle": "{count} medications in inventory",
+    "noData": "No medications found",
+    "noDataHint": "Try a different search",
+    "comingSoon": "Add medication feature coming soon",
+    "currencyUnit": "UZS",
+    "editMedication": "Edit Medication",
+    "deleteConfirm": "Are you sure you want to delete this medication?",
+    "addedSuccess": "Medication added successfully",
+    "editedSuccess": "Medication updated successfully",
+    "deletedSuccess": "Medication deleted",
+    "errorRequired": "This field is required",
+    "errorPositive": "Must be a positive number"
+  },
+  "lab": {
+    "title": "Laboratory",
+    "addTest": "Add Test",
+    "search": "Search test or patient...",
+    "all": "All",
+    "pending": "Pending",
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "totalTests": "Total Tests",
+    "pendingCount": "Pending",
+    "completedToday": "Completed Today",
+    "inProgressCount": "In Progress",
+    "testName": "Test Name",
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "category": "Category",
+    "requestDate": "Requested",
+    "statusLabel": "Status",
+    "viewResult": "Result",
+    "normalRange": "Normal Range",
+    "result": "Result",
+    "flag": "Flag",
+    "subtitle": "{count} test requests",
+    "comingSoon": "Add new test feature coming soon",
+    "noData": "No tests found",
+    "noDataHint": "Try a different filter or search",
+    "testNames": {
+      "Umumiy qon tahlili": "Complete Blood Count (CBC)",
+      "Qon shakari (glyukoza)": "Blood Sugar (Glucose)",
+      "Umumiy siydik tahlili": "Urinalysis",
+      "Tiroid gormonlari (T3/T4/TTG)": "Thyroid Hormones (T3/T4/TSH)",
+      "Lipid profili": "Lipid Profile",
+      "Jigar fermentlari (AST/ALT)": "Liver Enzymes (AST/ALT)",
+      "Koagulogramma": "Coagulation Screen",
+      "Rentgen — o'pka": "X-Ray — Chest",
+      "EKG": "ECG",
+      "C-reaktiv oqsil (CRP)": "C-Reactive Protein (CRP)"
+    },
+    "categories": {
+      "Gematologiya": "Hematology",
+      "Biokimyo": "Biochemistry",
+      "Urologiya": "Urology",
+      "Endokrinologiya": "Endocrinology",
+      "Radiologiya": "Radiology",
+      "Kardiologiya": "Cardiology",
+      "Immunologiya": "Immunology"
+    },
+    "resultNames": {
+      "Gemoglobin": "Hemoglobin",
+      "Eritrositlar": "Red Blood Cells",
+      "Leykotsitlar": "White Blood Cells",
+      "Trombositlar": "Platelets",
+      "AST": "AST",
+      "ALT": "ALT",
+      "Bilirubin": "Bilirubin",
+      "T3": "T3",
+      "T4": "T4",
+      "TTG": "TSH",
+      "CRP": "CRP",
+      "O'pka holati": "Lung Condition"
+    }
+  },
+  "admin": {
+    "pageTitle": "Super Admin",
+    "subtitle": "All clinics management",
+    "accessDenied": "Access Denied",
+    "accessDeniedMsg": "This page is for Super Admin only",
+    "accessDeniedHint": "Use the role switcher in the left panel to change your role.",
+    "totalClinics": "Total clinics",
+    "activeSuffix": "active",
+    "totalPatients": "Total patients",
+    "totalDoctors": "Total doctors",
+    "monthlyRevenue": "Monthly revenue",
+    "allClinics": "All clinics",
+    "columnClinic": "Clinic",
+    "columnPlan": "Plan",
+    "columnPatients": "Patients",
+    "columnDoctors": "Doctors",
+    "columnRevenue": "Monthly revenue",
+    "columnStatus": "Status",
+    "columnJoined": "Joined",
+    "statusActive": "Active",
+    "statusInactive": "Inactive",
+    "currencyUnit": "UZS"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications",
+    "n0title": "Upcoming appointment",
+    "n0body": "Alisher Xasanov's appointment in 30 minutes",
+    "n1title": "Low stock alert",
+    "n1body": "3 medications are running low",
+    "n2title": "Lab result ready",
+    "n2body": "LAB001 test result is available",
+    "n3title": "New patient registered",
+    "n3body": "Kamola Yusupova registered via reception",
+    "n4title": "Overdue payment",
+    "n4body": "Invoice INV-005 payment is overdue"
+  },
+  "contact": {
+    "title": "Contact Support",
+    "telegram": "Telegram",
+    "email": "Email",
+    "hours": "Mon–Fri, 9:00–18:00",
+    "close": "Close",
+    "forgotInfo": "Password recovery is not available in demo version"
+  }
+}

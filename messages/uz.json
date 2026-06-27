@@ -1,0 +1,816 @@
+{
+  "common": {
+    "appName": "DemoClinic",
+    "tagline": "Zamonaviy Klinika Boshqaruv Tizimi",
+    "loading": "Yuklanmoqda...",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O'chirish",
+    "edit": "Tahrirlash",
+    "add": "Qo'shish",
+    "search": "Qidirish",
+    "filter": "Filtr",
+    "back": "Orqaga",
+    "next": "Keyingisi",
+    "yes": "Ha",
+    "no": "Yo'q",
+    "view": "Ko'rish",
+    "close": "Yopish",
+    "confirm": "Tasdiqlash",
+    "status": "Holat",
+    "actions": "Amallar",
+    "noData": "Ma'lumot topilmadi",
+    "total": "Jami"
+  },
+  "nav": {
+    "dashboard": "Boshqaruv",
+    "patients": "Bemorlar",
+    "appointments": "Navbatlar",
+    "doctors": "Shifokorlar",
+    "billing": "To'lovlar",
+    "inventory": "Inventar",
+    "reports": "Hisobotlar",
+    "settings": "Sozlamalar",
+    "logout": "Chiqish",
+    "profile": "Profil",
+    "features": "Xususiyatlar",
+    "howItWorks": "Qanday ishlaydi",
+    "modules": "Modullar",
+    "pricing": "Narxlar",
+    "login": "Kirish",
+    "home": "Bosh sahifa",
+    "getStarted": "Boshlash",
+    "learnMore": "Batafsil"
+  },
+  "hero": {
+    "badge": "Multi-Tenant SaaS CRM — Klinikalar uchun",
+    "title1": "Klinikangizni",
+    "title2": "yangi",
+    "title3": "darajaga",
+    "title4": "olib chiqing",
+    "subtitle": "Bemorlardan to'lovgacha — hamma narsa bir joyda. Real-time, xavfsiz, ko'p tillik.",
+    "getStarted": "Boshlash",
+    "watchDemo": "Demoni ko'rish",
+    "scrollDown": "Pastga",
+    "urlBar": "democlinic.vercel.app/dashboard",
+    "todayPatients": "Bugungi bemorlar",
+    "pendingAppts": "Kutilayotgan navbatlar",
+    "revenue": "Oylik daromad",
+    "activeDoctors": "Faol shifokorlar",
+    "badgeHipaa": "HIPAA Compliant",
+    "badgeRealtime": "Real-time Updates",
+    "badgeLang": "3 ta til",
+    "demoStatus0": "Tasdiqlandi",
+    "demoStatus1": "Kutmoqda",
+    "demoStatus2": "Tugallandi"
+  },
+  "marquee": {
+    "item1": "HIPAA & GDPR Muvofiq",
+    "item2": "Real-time Dashboard",
+    "item3": "O'zbek · English · العربية",
+    "item4": "Payme & Click Integratsiya",
+    "item5": "SMS & WhatsApp Eslatma",
+    "item6": "Multi-Tenant Arxitektura",
+    "item7": "API-First Dizayn",
+    "item8": "Elektron Retsept (EHR)",
+    "item9": "99.9% Ishlash Vaqti",
+    "item10": "O'zbekiston uchun yaratilgan"
+  },
+  "stats": {
+    "badge": "Haqiqiy raqamlar",
+    "title": "Tizim ishonchli ishlayapti",
+    "trend1": "+18% bu oy",
+    "trend2": "7 ixtisoslik",
+    "trend3": "+23% o'sish",
+    "trend4": "24/7 xizmat",
+    "statsPatients": "Faol bemorlar",
+    "statsDoctors": "Shifokorlar",
+    "statsAppointments": "Oylik navbatlar",
+    "statsUptime": "Ishlash vaqti"
+  },
+  "features": {
+    "badge": "Nima uchun DemoClinic?",
+    "title": "Klinikangiz uchun",
+    "titleHighlight": "kuchli vositalar",
+    "subtitle": "Har bir modul real klinika ehtiyojlari asosida yaratilgan. Qog'oz emas — raqamli.",
+    "learnMore": "Batafsil ko'rish",
+    "items": {
+      "0": {
+        "tag": "CRM Core",
+        "title": "360° Bemor Ko'rinishi",
+        "desc": "Bemorning to'liq tibbiy tarixi, navbatlari, retseptlari va to'lovlari bir joyda. Hech narsa yo'qolmaydi."
+      },
+      "1": {
+        "tag": "Scheduling",
+        "title": "Aqlli Navbat Tizimi",
+        "desc": "Online bron, SMS/WhatsApp eslatmalar, kalendar ko'rinish va real-time holat yangilash."
+      },
+      "2": {
+        "tag": "Clinical",
+        "title": "Elektron Retsept (EHR)",
+        "desc": "Shifokor diagnostika, xizmat buyurtmalar va retseptlarni raqamli imzolaydi. Lab testlar avtomatik yuboriladi."
+      },
+      "3": {
+        "tag": "Billing",
+        "title": "Tezkor To'lov & POS",
+        "desc": "Payme, Click, Uzcard, Humo va naqd to'lovlar. Avtomatik kvitansiya va moliyaviy hisobotlar."
+      },
+      "4": {
+        "tag": "Analytics",
+        "title": "Real-time Analytics",
+        "desc": "Klinikaning kunlik, oylik va yillik statistikasi. Daromad, bemorlar oqimi va shifokor samaradorligi."
+      },
+      "5": {
+        "tag": "Multi-tenant",
+        "title": "Ko'p Tillik & Ko'p Filial",
+        "desc": "O'zbek, Ingliz, Arab tillarida. Multi-tenant: bir tizimda bir nechta klinika mustaqil ishlaydi."
+      }
+    }
+  },
+  "howItWorks": {
+    "badge": "Biznes flow",
+    "title": "Qanday",
+    "titleHighlight": "ishlaydi?",
+    "subtitle": "Bemordan to'lovgacha — 4 oddiy qadam. Hech qanday chalkashlik yo'q.",
+    "trustCount": "1,250+",
+    "trustText": "bemor allaqachon foydalanmoqda",
+    "steps": {
+      "0": {
+        "step": "01",
+        "title": "Bemor ro'yxatdan o'tadi",
+        "desc": "Web sayt yoki resepshn orqali. Shaxsiy ma'lumotlar, tibbiy tarix va aloqa ma'lumotlari bir marta kiritiladi."
+      },
+      "1": {
+        "step": "02",
+        "title": "Navbat bron qiladi",
+        "desc": "Online yoki qo'lda. Shifokor, vaqt va xizmat turi tanlanadi. SMS va WhatsApp orqali tasdiq keladi."
+      },
+      "2": {
+        "step": "03",
+        "title": "Shifokor qabul qiladi",
+        "desc": "Vitals kiritish, diagnoz, retsept va lab buyurtmalar. Hamma ma'lumot bemorning EHR ga saqlanadi."
+      },
+      "3": {
+        "step": "04",
+        "title": "To'lov va yakunlash",
+        "desc": "Kassir xizmatlarni tasdiqlaydi, to'lov qabul qiladi. Elektron kvitansiya va follow-up eslatmasi yuboriladi."
+      }
+    }
+  },
+  "comparison": {
+    "badge": "Farqni ko'ring",
+    "title": "Eski usul vs",
+    "titleHighlight": "DemoClinic",
+    "subtitle": "Klinikangizda hozir qanday? Bizning tizim bilan nima o'zgaradi?",
+    "before": "Eski usul",
+    "after": "DemoClinic bilan",
+    "beforeItems": {
+      "0": "Qog'oz kartochkalar va daftarlar",
+      "1": "Telefon orqali navbat bron",
+      "2": "Eslatma yo'q — bemorlar unutadi",
+      "3": "Hisob-kitob qo'lda hisoblanadi",
+      "4": "Shifokor ma'lumotlarini izlaydi",
+      "5": "Hisobot tayyorlash — soatlar"
+    },
+    "afterItems": {
+      "0": "Raqamli EHR — hamma joydan kirish",
+      "1": "Online bron — 24/7 avtomatik",
+      "2": "SMS & WhatsApp eslatmalar",
+      "3": "Avtomatik hisob va kvitansiya",
+      "4": "Bir klik — to'liq bemor profili",
+      "5": "Real-time dashboard — bir zumda"
+    },
+    "cta": "Bugun o'tish uchun narxlarni ko'ring"
+  },
+  "modules": {
+    "badge": "To'liq ekotizim",
+    "title": "Barcha",
+    "titleHighlight": "modullar",
+    "titleSuffix": "bir joyda",
+    "subtitle": "Klinikangiz hajmiga qarab kerakli modullarni yoqing. Hech narsa ortiqcha to'lanmaydi.",
+    "addonsLabel": "Qo'shimcha modullar",
+    "items": {
+      "0": {
+        "label": "CRM & Bemorlar",
+        "desc": "360° bemor profili va portal"
+      },
+      "1": {
+        "label": "Navbat & Resepshn",
+        "desc": "Kalendar, online bron, check-in"
+      },
+      "2": {
+        "label": "Shifokor EHR",
+        "desc": "Diagnoz, retsept, lab buyurtma"
+      },
+      "3": {
+        "label": "Billing & POS",
+        "desc": "To'lovlar, kvitansiya, sug'urta"
+      },
+      "4": {
+        "label": "Inventar & Apteka",
+        "desc": "Dori stock, expiration alert"
+      },
+      "5": {
+        "label": "HR & Maosh",
+        "desc": "Xodimlar, jadval, KPI"
+      },
+      "6": {
+        "label": "Moliya & Hisobot",
+        "desc": "Cash flow, qarzdorlik, daromad"
+      },
+      "7": {
+        "label": "AI Analytics",
+        "desc": "Prognoz, trendlar, tavsiyalar"
+      }
+    },
+    "addons": {
+      "0": {
+        "label": "Notification Engine",
+        "desc": "SMS, WhatsApp, Email, Push"
+      },
+      "1": {
+        "label": "White Label",
+        "desc": "O'z branding va domen"
+      },
+      "2": {
+        "label": "Audit & Compliance",
+        "desc": "HIPAA, GDPR, to'liq log"
+      },
+      "3": {
+        "label": "Lab Integratsiya",
+        "desc": "Natijalar avtomatik EHR ga"
+      }
+    }
+  },
+  "integrations": {
+    "badge": "Integratsiyalar",
+    "title": "Sevimli ilovalaringiz bilan",
+    "titleHighlight": "ulangan",
+    "subtitle": "To'lov tizimlari, xabar yuborish va tashqi xizmatlar bilan to'liq integratsiya.",
+    "apiNote": "API orqali istalgan tizimga ulash mumkin"
+  },
+  "testimonials": {
+    "badge": "Mijozlar fikri",
+    "title": "Ular nima",
+    "titleHighlight": "deydi?",
+    "subtitle": "O'zbekistonning yetakchi klinikalari allaqachon DemoClinic bilan ishlayapti.",
+    "items": {
+      "0": {
+        "name": "Dr. Alisher Karimov",
+        "role": "Kardiolog, Toshkent Yurak Markazi",
+        "tag": "EHR tizimi",
+        "quote": "DemoClinic bizning klinikamizni butunlay o'zgartirdi. EHR tizimi tufayli men bemorga ko'proq vaqt ajrata olaman. Qog'oz ish 80% kamaydi."
+      },
+      "1": {
+        "name": "Nodira Hasanova",
+        "role": "Klinika Direktori, MedPlus",
+        "tag": "Multi-tenant",
+        "quote": "3 ta filialimizni bitta paneldan boshqarishim mumkin. Multi-tenant arxitektura — bu biznes uchun eng muhim xususiyat. Daromadimiz 35% oshdi."
+      },
+      "2": {
+        "name": "Jahongir Toshmatov",
+        "role": "Bosh vrach, Salomatlik Klinikasi",
+        "tag": "Navbat tizimi",
+        "quote": "Navbat tizimi bemorlarimizni xursand qildi. Kutish vaqti 40% qisqardi. SMS eslatmalar tufayli kelmagan bemorlar deyarli yo'qoldi."
+      }
+    }
+  },
+  "pricing": {
+    "badge": "Narxlar",
+    "title": "Klinikangiz hajmiga",
+    "titleHighlight": "mos narx",
+    "subtitle": "Har oy bekor qilish mumkin. Yashirin to'lovlar yo'q.",
+    "period": "/oy",
+    "popular": "Eng mashhur",
+    "getStarted": "Boshlash",
+    "included": "Nimalar kiradi:",
+    "bottomNote": "Barcha narxlar USD da. O'zbekiston bozori uchun alohida narxlar mavjud.",
+    "contact": "Bog'laning",
+    "plans": {
+      "0": {
+        "name": "Starter",
+        "desc": "Kichik klinikalar uchun",
+        "features": {
+          "0": "1 filial",
+          "1": "3 ta shifokor",
+          "2": "Bemorlar & Navbatlar",
+          "3": "Asosiy billing",
+          "4": "SMS eslatmalar (100/oy)",
+          "5": "Email qo'llab-quvvatlash"
+        },
+        "notIncluded": {
+          "0": "Lab integratsiya",
+          "1": "Telemedicine",
+          "2": "API kirish"
+        }
+      },
+      "1": {
+        "name": "Professional",
+        "desc": "O'sib borayotgan klinikalar uchun",
+        "features": {
+          "0": "3 ta filial",
+          "1": "15 ta shifokor",
+          "2": "To'liq EHR tizimi",
+          "3": "Billing & POS",
+          "4": "SMS (500/oy) + WhatsApp",
+          "5": "Lab integratsiya",
+          "6": "Telemedicine",
+          "7": "Analytics dashboard",
+          "8": "Telefon qo'llab-quvvatlash"
+        },
+        "notIncluded": {
+          "0": "White Label",
+          "1": "Cheksiz API"
+        }
+      },
+      "2": {
+        "name": "Enterprise",
+        "desc": "Ko'p filial va katta tashkilotlar",
+        "features": {
+          "0": "Cheksiz filiallar",
+          "1": "Cheksiz shifokorlar",
+          "2": "To'liq modullar",
+          "3": "White Label & Custom domen",
+          "4": "Cheksiz SMS + WhatsApp",
+          "5": "API kirish (Swagger)",
+          "6": "SSO / MFA",
+          "7": "SLA 99.9%",
+          "8": "Dedicated menejer",
+          "9": "HIPAA / GDPR sertifikat"
+        },
+        "notIncluded": {}
+      }
+    }
+  },
+  "cta": {
+    "badge": "Bepul boshlang — 14 kun trial",
+    "title": "Klinikangizni bugun",
+    "titleHighlight": "raqamlashtiring",
+    "subtitle": "Kredit karta shart emas. 14 kun bepul sinab ko'ring. Har qanday payt bekor qilishingiz mumkin.",
+    "primaryBtn": "Bepul boshlash",
+    "secondaryBtn": "Demo so'rash",
+    "trust0": "O'rnatish bepul",
+    "trust1": "Import yordami",
+    "trust2": "24/7 qo'llab-quvvatlash",
+    "trust3": "Ma'lumotlar xavfsiz"
+  },
+  "footer": {
+    "description": "Zamonaviy klinikalar uchun Multi-SaaS CRM tizimi.",
+    "copyright": "Barcha huquqlar himoyalangan.",
+    "systemStatus": "Barcha tizimlar ishlayapti",
+    "madeIn": "O'zbekistonda yaratilgan",
+    "cat0": "Mahsulot",
+    "cat1": "Kompaniya",
+    "cat2": "Yordam",
+    "cat3": "Huquqiy",
+    "links": {
+      "product": {
+        "0": "Xususiyatlar",
+        "1": "Modullar",
+        "2": "Narxlar",
+        "3": "Roadmap"
+      },
+      "company": {
+        "0": "Biz haqimizda",
+        "1": "Blog",
+        "2": "Karyera",
+        "3": "Matbuot"
+      },
+      "support": {
+        "0": "Hujjatlar",
+        "1": "API Docs",
+        "2": "Qo'llab-quvvatlash",
+        "3": "Holat"
+      },
+      "legal": {
+        "0": "Maxfiylik",
+        "1": "Shartlar",
+        "2": "GDPR",
+        "3": "Cookie"
+      }
+    }
+  },
+  "auth": {
+    "login": "Kirish",
+    "email": "Email manzil",
+    "password": "Parol",
+    "loginButton": "Tizimga kirish",
+    "forgotPassword": "Parolni unutdingizmi?",
+    "loginTitle": "Hisobingizga kiring",
+    "loginSubtitle": "Klinika boshqaruv tizimiga xush kelibsiz",
+    "demoCredentials": "Demo kirish ma'lumotlari",
+    "rememberMe": "Meni eslab qol",
+    "autoFill": "Bosing, avtomatik to'ladi",
+    "support": "Muammo bormi?",
+    "contactSupport": "Qo'llab-quvvatlash bilan bog'laning",
+    "loading": "Kirilmoqda...",
+    "brandTitle": "Klinikangizni aqlli boshqaring",
+    "brandSubtitle": "Bemorlardan to'lovgacha — hamma narsa bir joyda. Real-time, xavfsiz, ko'p tillik.",
+    "securityNote": "HIPAA & GDPR muvofiq — ma'lumotlaringiz xavfsiz",
+    "roles": {
+      "0": "Super Admin",
+      "1": "Shifokor",
+      "2": "Resepshnist"
+    },
+    "sideStatLabels": {
+      "0": "Faol bemorlar",
+      "1": "Oylik navbatlar",
+      "2": "Ishlash vaqti",
+      "3": "Xavfsizlik"
+    },
+    "roleLabels": {
+      "0": "Super Admin",
+      "1": "Shifokor",
+      "2": "Resepshnist",
+      "3": "Hamshira",
+      "4": "Farmatsevt",
+      "5": "Lab Texnik"
+    }
+  },
+  "dashboard": {
+    "title": "Boshqaruv paneli",
+    "welcome": "Xush kelibsiz",
+    "todayPatients": "Bugungi bemorlar",
+    "pendingAppointments": "Kutilayotgan navbatlar",
+    "monthlyRevenue": "Oylik daromad",
+    "activeDoctors": "Faol shifokorlar",
+    "recentAppointments": "So'nggi navbatlar",
+    "quickStats": "Tezkor statistika",
+    "activityFeed": "Faoliyat lenti",
+    "upcomingToday": "Bugun kutilmoqda",
+    "overview": "Umumiy ko'rinish",
+    "recentPatients": "So'nggi bemorlar",
+    "todaySchedule": "Bugungi jadval",
+    "weeklyVisits": "Haftalik tashriflar",
+    "allClinics": "Barcha klinikalar",
+    "superAdminOnly": "Bu sahifa faqat Super Admin uchun",
+    "roles": {
+      "super-admin": "Super Admin",
+      "clinic-admin": "Klinika Admin",
+      "doctor": "Shifokor"
+    },
+    "switchRole": "Rol almashtirish (Demo)",
+    "live": "Jonli",
+    "viewAll": "Barchasini ko'rish",
+    "urgentBadge": "shoshilinch",
+    "vsLastWeek": "o'tgan haftaga nisbatan",
+    "vsLastMonth": "o'tgan oyga nisbatan",
+    "availability": "mavjudlik",
+    "som": "so'm",
+    "yearsOld": "yosh",
+    "minLabel": "min",
+    "todayStatus": "Bugungi holat",
+    "countSuffix": "ta",
+    "doctorName": "Dr. Mahmudov",
+    "status": {
+      "pending": "Kutmoqda",
+      "confirmed": "Tasdiqlandi",
+      "completed": "Tugallandi",
+      "cancelled": "Bekor qilindi",
+      "no_show": "Kelmadi"
+    },
+    "apptType": {
+      "consultation": "Konsultatsiya",
+      "followup": "Nazorat",
+      "checkup": "Ko'rik",
+      "emergency": "Shoshilinch"
+    },
+    "patientActive": "Faol",
+    "patientInactive": "Nofaol",
+    "progressConfirmed": "Tasdiqlandi",
+    "progressPending": "Kutmoqda",
+    "progressCompleted": "Tugallandi",
+    "nav": {
+      "dashboard": "Boshqaruv",
+      "patients": "Bemorlar",
+      "appointments": "Navbatlar",
+      "doctors": "Shifokorlar",
+      "billing": "To'lovlar",
+      "pharmacy": "Dorixona",
+      "lab": "Laboratoriya",
+      "admin": "Barcha Klinikalar",
+      "settings": "Sozlamalar"
+    }
+  },
+  "patients": {
+    "title": "Bemorlar",
+    "addPatient": "Bemor qo'shish",
+    "editPatient": "Bemorni tahrirlash",
+    "deletePatient": "Bemorni o'chirish",
+    "searchPlaceholder": "Ism, telefon yoki ID bo'yicha qidirish...",
+    "name": "Ism va Familiya",
+    "phone": "Telefon",
+    "email": "Email",
+    "age": "Yosh",
+    "gender": "Jins",
+    "male": "Erkak",
+    "female": "Ayol",
+    "birthDate": "Tug'ilgan sana",
+    "address": "Manzil",
+    "bloodType": "Qon guruhi",
+    "lastVisit": "Oxirgi tashrif",
+    "nextAppointment": "Keyingi navbat",
+    "totalVisits": "Jami tashriflar",
+    "medicalHistory": "Tibbiy tarix",
+    "allergies": "Allergiyalar",
+    "status": {
+      "active": "Faol",
+      "inactive": "Nofaol"
+    },
+    "subtitle": "Barcha bemorlar ro'yxati",
+    "totalPatients": "Jami bemorlar",
+    "thisMonth": "Bu oy tashrif",
+    "all": "Hammasi",
+    "columnPatient": "Bemor",
+    "columnPhone": "Telefon",
+    "columnAgeGender": "Yosh / Jins",
+    "columnBlood": "Qon guruhi",
+    "columnLastVisit": "Oxirgi tashrif",
+    "columnStatus": "Holat",
+    "columnActions": "Amallar",
+    "view": "Ko'rish",
+    "yearsOld": "yosh",
+    "addedSuccess": "Bemor muvaffaqiyatli qo'shildi",
+    "noData": "Bemor topilmadi",
+    "noDataHint": "Qidiruv so'rovini o'zgartiring",
+    "errorRequired": "Bu maydon to'ldirilishi shart",
+    "errorNameMin": "Ism kamida 2 ta harfdan iborat bo'lishi kerak",
+    "errorPhone": "Noto'g'ri telefon raqam formati",
+    "errorEmail": "Noto'g'ri email formati",
+    "errorAge": "Yosh 1 dan 120 gacha bo'lishi kerak"
+  },
+  "appointments": {
+    "title": "Navbatlar",
+    "addAppointment": "Navbat qo'shish",
+    "editAppointment": "Navbatni tahrirlash",
+    "searchPlaceholder": "Bemor yoki shifokor bo'yicha qidirish...",
+    "patient": "Bemor",
+    "doctor": "Shifokor",
+    "date": "Sana",
+    "time": "Vaqt",
+    "duration": "Davomiylik",
+    "type": "Tur",
+    "notes": "Izohlar",
+    "status": {
+      "pending": "Kutmoqda",
+      "confirmed": "Tasdiqlandi",
+      "cancelled": "Bekor qilindi",
+      "completed": "Tugallandi",
+      "no_show": "Kelmadi"
+    },
+    "types": {
+      "consultation": "Konsultatsiya",
+      "followup": "Nazorat",
+      "checkup": "Ko'rik",
+      "emergency": "Shoshilinch"
+    },
+    "subtitle": "Barcha navbatlar",
+    "all": "Hammasi",
+    "noData": "Navbat topilmadi",
+    "noDataHint": "Filtr yoki qidiruvni o'zgartiring",
+    "minutes": "daqiqa",
+    "newAppointment": "Yangi navbat",
+    "notesPlaceholder": "Qo'shimcha ma'lumot...",
+    "cancel": "Bekor qilish",
+    "save": "Saqlash",
+    "addedSuccess": "Navbat muvaffaqiyatli qo'shildi",
+    "errorRequired": "Bu maydon to'ldirilishi shart",
+    "errorPastDate": "O'tgan sanani tanlash mumkin emas"
+  },
+  "doctors": {
+    "title": "Shifokorlar",
+    "addDoctor": "Shifokor qo'shish",
+    "searchPlaceholder": "Ism yoki ixtisoslik bo'yicha qidirish...",
+    "name": "Ism va Familiya",
+    "specialization": "Ixtisoslik",
+    "experience": "Tajriba",
+    "phone": "Telefon",
+    "email": "Email",
+    "schedule": "Jadval",
+    "patients": "Bemorlar",
+    "rating": "Baho",
+    "viewProfile": "Profil ko'rish",
+    "yearsExp": "yil tajriba",
+    "totalPatients": "Jami bemorlar",
+    "status": {
+      "available": "Bo'sh",
+      "busy": "Band",
+      "off": "Dam olishda"
+    },
+    "subtitle": "Klinika shifokorlar jamoasi",
+    "totalDoctors": "Jami shifokorlar",
+    "patientUnit": "bemor",
+    "workSchedule": "Ish jadvali"
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "subtitle": "Klinika va profil sozlamalari",
+    "clinicTab": "Klinika",
+    "profileTab": "Profil",
+    "clinicName": "Klinika nomi",
+    "address": "Manzil",
+    "phone": "Telefon",
+    "email": "Email",
+    "workStart": "Ish boshlanishi",
+    "workEnd": "Ish tugashi",
+    "workDays": "Ish kunlari",
+    "save": "Saqlash",
+    "saving": "Saqlanmoqda...",
+    "saved": "Muvaffaqiyatli saqlandi",
+    "fullName": "To'liq ism",
+    "currentPassword": "Joriy parol",
+    "newPassword": "Yangi parol",
+    "confirmPassword": "Parolni tasdiqlash",
+    "changePassword": "Parolni o'zgartirish",
+    "passwordMismatch": "Parollar mos kelmaydi",
+    "days": {
+      "mo": "Du",
+      "tu": "Se",
+      "we": "Ch",
+      "th": "Pa",
+      "fr": "Ju",
+      "sa": "Sha",
+      "su": "Ya"
+    }
+  },
+  "billing": {
+    "title": "To'lovlar",
+    "addInvoice": "Hisob qo'shish",
+    "invoiceNo": "Hisob raqami",
+    "patient": "Bemor",
+    "amount": "Summa",
+    "date": "Sana",
+    "paymentMethod": "To'lov usuli",
+    "totalRevenue": "Jami daromad",
+    "markAsPaid": "To'landi deb belgilash",
+    "invoiceDetails": "Hisob tafsilotlari",
+    "items": "Xizmatlar",
+    "subtotal": "Jami",
+    "status": {
+      "paid": "To'landi",
+      "pending": "Kutmoqda",
+      "overdue": "Muddati o'tdi",
+      "cancelled": "Bekor qilindi"
+    },
+    "methods": {
+      "cash": "Naqd",
+      "payme": "Payme",
+      "click": "Click",
+      "card": "Karta",
+      "insurance": "Sug'urta"
+    },
+    "subtitle": "Hisob-fakturalar va to'lovlar",
+    "createInvoice": "Hisob yaratish",
+    "all": "Hammasi",
+    "columnInvoice": "Hisob No",
+    "columnStatus": "Holat",
+    "columnDueDate": "Muddat",
+    "view": "Ko'rish",
+    "noData": "Hisob topilmadi",
+    "noDataHint": "Filtrni o'zgartiring",
+    "paidConfirmed": "To'langan",
+    "markedSuccess": "To'lov muvaffaqiyatli belgilandi",
+    "currencyUnit": "so'm"
+  },
+  "pharmacy": {
+    "title": "Dorixona",
+    "addMedication": "Dori qo'shish",
+    "search": "Dori nomini qidiring...",
+    "all": "Barchasi",
+    "totalMeds": "Jami dorilar",
+    "lowStock": "Kam zaxira",
+    "expiringSoon": "Muddati tugayapti",
+    "totalValue": "Umumiy qiymat",
+    "name": "Nomi",
+    "category": "Kategoriya",
+    "stock": "Zaxira",
+    "unit": "Birlik",
+    "price": "Narxi",
+    "supplier": "Yetkazib beruvchi",
+    "expiry": "Muddat",
+    "status": "Holat",
+    "inStock": "Zaxirada",
+    "lowStockBadge": "Kam",
+    "outOfStock": "Tugagan",
+    "subtitle": "{count} ta dori inventarda",
+    "noData": "Dori topilmadi",
+    "noDataHint": "Qidiruv so'rovini o'zgartiring",
+    "comingSoon": "Yangi dori qo'shish imkoniyati tez kunda",
+    "currencyUnit": "so'm",
+    "editMedication": "Dorini tahrirlash",
+    "deleteConfirm": "Bu dorini o'chirishni tasdiqlaysizmi?",
+    "addedSuccess": "Dori muvaffaqiyatli qo'shildi",
+    "editedSuccess": "Dori muvaffaqiyatli yangilandi",
+    "deletedSuccess": "Dori o'chirildi",
+    "errorRequired": "Bu maydon to'ldirilishi shart",
+    "errorPositive": "Musbat son bo'lishi kerak"
+  },
+  "lab": {
+    "title": "Laboratoriya",
+    "addTest": "Test qo'shish",
+    "search": "Test yoki bemor qidiring...",
+    "all": "Barchasi",
+    "pending": "Kutilmoqda",
+    "inProgress": "Jarayonda",
+    "completed": "Bajarildi",
+    "totalTests": "Jami testlar",
+    "pendingCount": "Kutilayotgan",
+    "completedToday": "Bugun bajarilgan",
+    "inProgressCount": "Jarayondagi",
+    "testName": "Test nomi",
+    "patient": "Bemor",
+    "doctor": "Shifokor",
+    "category": "Kategoriya",
+    "requestDate": "So'rov",
+    "statusLabel": "Holat",
+    "viewResult": "Natija",
+    "normalRange": "Norma",
+    "result": "Natija",
+    "flag": "Ko'rsatkich",
+    "subtitle": "{count} ta test so'rovi",
+    "comingSoon": "Yangi test qo'shish imkoniyati tez kunda",
+    "noData": "Test topilmadi",
+    "noDataHint": "Filtr yoki qidiruvni o'zgartiring",
+    "testNames": {
+      "Umumiy qon tahlili": "Umumiy qon tahlili",
+      "Qon shakari (glyukoza)": "Qon shakari (glyukoza)",
+      "Umumiy siydik tahlili": "Umumiy siydik tahlili",
+      "Tiroid gormonlari (T3/T4/TTG)": "Tiroid gormonlari (T3/T4/TTG)",
+      "Lipid profili": "Lipid profili",
+      "Jigar fermentlari (AST/ALT)": "Jigar fermentlari (AST/ALT)",
+      "Koagulogramma": "Koagulogramma",
+      "Rentgen — o'pka": "Rentgen — o'pka",
+      "EKG": "EKG",
+      "C-reaktiv oqsil (CRP)": "C-reaktiv oqsil (CRP)"
+    },
+    "categories": {
+      "Gematologiya": "Gematologiya",
+      "Biokimyo": "Biokimyo",
+      "Urologiya": "Urologiya",
+      "Endokrinologiya": "Endokrinologiya",
+      "Radiologiya": "Radiologiya",
+      "Kardiologiya": "Kardiologiya",
+      "Immunologiya": "Immunologiya"
+    },
+    "resultNames": {
+      "Gemoglobin": "Gemoglobin",
+      "Eritrositlar": "Eritrositlar",
+      "Leykotsitlar": "Leykotsitlar",
+      "Trombositlar": "Trombositlar",
+      "AST": "AST",
+      "ALT": "ALT",
+      "Bilirubin": "Bilirubin",
+      "T3": "T3",
+      "T4": "T4",
+      "TTG": "TTG",
+      "CRP": "CRP",
+      "O'pka holati": "O'pka holati"
+    }
+  },
+  "admin": {
+    "pageTitle": "Super Admin",
+    "subtitle": "Barcha klinikalar boshqaruvi",
+    "accessDenied": "Kirish taqiqlangan",
+    "accessDeniedMsg": "Bu sahifa faqat Super Admin uchun",
+    "accessDeniedHint": "Rolni o'zgartirish uchun chap paneldagi rol almashtirish tugmalaridan foydalaning.",
+    "totalClinics": "Jami klinikalar",
+    "activeSuffix": "faol",
+    "totalPatients": "Jami bemorlar",
+    "totalDoctors": "Jami shifokorlar",
+    "monthlyRevenue": "Oylik daromad",
+    "allClinics": "Barcha klinikalar",
+    "columnClinic": "Klinika",
+    "columnPlan": "Tarif",
+    "columnPatients": "Bemorlar",
+    "columnDoctors": "Shifokorlar",
+    "columnRevenue": "Oylik daromad",
+    "columnStatus": "Holat",
+    "columnJoined": "Qo'shilgan",
+    "statusActive": "Faol",
+    "statusInactive": "Nofaol",
+    "currencyUnit": "so'm"
+  },
+  "notifications": {
+    "title": "Bildirishnomalar",
+    "markAllRead": "Barchasini o'qildi",
+    "empty": "Bildirishnomalar yo'q",
+    "n0title": "Yaqinlashayotgan navbat",
+    "n0body": "Alisher Xasanovning navbati 30 daqiqadan keyin",
+    "n1title": "Dori zaxirasi kam",
+    "n1body": "3 ta dori zaxirasi tugayapti",
+    "n2title": "Lab natijasi tayyor",
+    "n2body": "LAB001 tahlil natijasi tayyor",
+    "n3title": "Yangi bemor ro'yxatdan o'tdi",
+    "n3body": "Kamola Yusupova resepshn orqali ro'yxatdan o'tdi",
+    "n4title": "To'lov muddati o'tdi",
+    "n4body": "INV-005 schyot to'lov muddati o'tib ketdi"
+  },
+  "contact": {
+    "title": "Qo'llab-quvvatlash",
+    "telegram": "Telegram",
+    "email": "Email",
+    "hours": "Du–Ju, 9:00–18:00",
+    "close": "Yopish",
+    "forgotInfo": "Parolni tiklash demo versiyada mavjud emas"
+  }
+}
