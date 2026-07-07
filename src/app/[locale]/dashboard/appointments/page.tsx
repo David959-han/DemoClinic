@@ -1,11 +1,12 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
 import { useToast } from "@/components/ui/Toast";
 import {
   Search, Plus, X, Calendar, Clock,
   Stethoscope, FileText, CalendarPlus,
+  ChevronLeft, ChevronRight,
 } from "lucide-react";
 import rawAppointmentsData from "@/data/appointments.json";
 import rawPatientsData from "@/data/patients.json";
@@ -44,6 +45,7 @@ const cardVariants = { hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 
 
 export default function AppointmentsPage() {
   const t = useTranslations("appointments");
+  const tc = useTranslations("common");
   const locale = useLocale();
   const { toast } = useToast();
 
@@ -65,6 +67,9 @@ export default function AppointmentsPage() {
   const [appointments, setAppointments] = useState<Appointment[]>(initialAppointments);
   const [statusTab, setStatusTab] = useState("all");
   const [search, setSearch] = useState("");
+  const PAGE_SIZE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+  useEffect(() => { setCurrentPage(1); }, [search, statusTab]);
   const [showAddModal, setShowAddModal] = useState(false);
   const [newAppt, setNewAppt] = useState({
     patientId: "p1", doctorId: "d1", date: "", time: "", type: "consultation", notes: "",
@@ -82,6 +87,9 @@ export default function AppointmentsPage() {
       })
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }, [appointments, statusTab, search]);
+
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const paginated  = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   const handleAddAppointment = () => {
     const errs: Record<string, string> = {};
@@ -182,7 +190,7 @@ export default function AppointmentsPage() {
             <p className="text-ink-muted text-xs">{t("noDataHint")}</p>
           </div>
         ) : (
-          filtered.map((appt) => {
+          paginated.map((appt) => {
             const status = STATUS_CONFIG[appt.status] ?? STATUS_CONFIG.pending;
             const type = TYPE_CONFIG[appt.type] ?? TYPE_CONFIG.consultation;
             return (
@@ -237,6 +245,46 @@ export default function AppointmentsPage() {
           })
         )}
       </motion.div>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between px-4 py-3 bg-ink-light border border-white/8 rounded-2xl">
+          <p className="text-ink-muted text-xs">
+            {tc("showing")} {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filtered.length)} {tc("of")} {filtered.length} {tc("records")}
+          </p>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 text-ink-muted hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1)
+              .filter((p) => totalPages <= 5 || Math.abs(p - currentPage) <= 2)
+              .map((page) => (
+                <button
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  className={`w-8 h-8 flex items-center justify-center rounded-lg text-xs font-medium transition-colors ${
+                    page === currentPage
+                      ? "bg-purple text-white"
+                      : "bg-white/5 text-ink-muted hover:bg-white/10"
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+            <button
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+              className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 text-ink-muted hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Add Appointment Modal */}
       <AnimatePresence>

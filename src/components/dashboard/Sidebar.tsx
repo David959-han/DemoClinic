@@ -27,15 +27,6 @@ interface SidebarProps {
   onMobileClose?: () => void;
 }
 
-const ROLE_LABELS: Record<Role, string> = {
-  "super-admin": "Super Admin",
-  "clinic-admin": "Klinika Admin",
-  "doctor": "Shifokor",
-  "nurse": "Hamshira",
-  "pharmacist": "Farmatsevt",
-  "lab-tech": "Lab Texnik",
-  "receptionist": "Resepshnist",
-};
 
 const NAV_ITEMS: {
   href: string;
@@ -104,7 +95,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
                   className="overflow-hidden"
                 >
                   <span className="text-white font-bold text-sm whitespace-nowrap">DemoClinic</span>
-                  <p className="text-ink-muted text-xs whitespace-nowrap">CRM Tizimi</p>
+                  <p className="text-ink-muted text-xs whitespace-nowrap">{t("crmTagline")}</p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -250,7 +241,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
                 className="overflow-hidden"
               >
                 <p className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mb-2 px-1">
-                  Rol almashtirish (Demo)
+                  {t("switchRole")}
                 </p>
                 <div className="grid grid-cols-4 gap-1">
                   {ROLE_BUTTONS.map((rb) => (
@@ -286,7 +277,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
                 >
                   <p className="text-white text-xs font-medium truncate">Dr. Mahmudov</p>
                   <p className="text-ink-muted text-[10px] truncate capitalize">
-                    {ROLE_LABELS[role]}
+                    {t(`roles.${role}`)}
                   </p>
                 </motion.div>
               )}
@@ -317,7 +308,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
             </div>
             <div>
               <span className="text-white font-bold text-sm whitespace-nowrap">DemoClinic</span>
-              <p className="text-ink-muted text-xs whitespace-nowrap">CRM Tizimi</p>
+              <p className="text-ink-muted text-xs whitespace-nowrap">{t("crmTagline")}</p>
             </div>
           </div>
           <button
@@ -402,7 +393,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
         <div className="border-t border-white/5 p-3 space-y-3 shrink-0">
           <div>
             <p className="text-[10px] text-ink-muted font-semibold uppercase tracking-wider mb-2 px-1">
-              Rol almashtirish (Demo)
+              {t("switchRole")}
             </p>
             <div className="grid grid-cols-4 gap-1">
               {ROLE_BUTTONS.map((rb) => (
@@ -429,7 +420,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
             <div className="flex-1 min-w-0">
               <p className="text-white text-xs font-medium truncate">Dr. Mahmudov</p>
               <p className="text-ink-muted text-[10px] truncate capitalize">
-                {ROLE_LABELS[role]}
+                {t(`roles.${role}`)}
               </p>
             </div>
             <button

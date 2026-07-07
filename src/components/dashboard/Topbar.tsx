@@ -12,14 +12,14 @@ const LOCALE_FLAGS: { code: string; flag: string; label: string }[] = [
   { code: "ar", flag: "🇸🇦", label: "AR" },
 ];
 
-const ROLE_BADGE: Record<string, { label: string; color: string }> = {
-  "super-admin": { label: "Super Admin", color: "bg-purple/20 text-purple-light border-purple/30" },
-  "clinic-admin": { label: "Klinika Admin", color: "bg-sky/20 text-sky border-sky/30" },
-  doctor: { label: "Shifokor", color: "bg-emerald-400/20 text-emerald-400 border-emerald-400/30" },
-  nurse: { label: "Hamshira", color: "bg-pink-400/20 text-pink-400 border-pink-400/30" },
-  pharmacist: { label: "Farmatsevt", color: "bg-amber-400/20 text-amber-400 border-amber-400/30" },
-  "lab-tech": { label: "Lab Texnik", color: "bg-cyan-400/20 text-cyan-400 border-cyan-400/30" },
-  receptionist: { label: "Resepshnist", color: "bg-orange-400/20 text-orange-400 border-orange-400/30" },
+const ROLE_COLORS: Record<string, string> = {
+  "super-admin": "bg-purple/20 text-purple-light border-purple/30",
+  "clinic-admin": "bg-sky/20 text-sky border-sky/30",
+  doctor: "bg-emerald-400/20 text-emerald-400 border-emerald-400/30",
+  nurse: "bg-pink-400/20 text-pink-400 border-pink-400/30",
+  pharmacist: "bg-amber-400/20 text-amber-400 border-amber-400/30",
+  "lab-tech": "bg-cyan-400/20 text-cyan-400 border-cyan-400/30",
+  receptionist: "bg-orange-400/20 text-orange-400 border-orange-400/30",
 };
 
 interface TopbarProps {
@@ -61,7 +61,8 @@ export function Topbar({ onMobileMenuToggle }: TopbarProps) {
   };
 
   const breadcrumb = BREADCRUMB_MAP[pathname] ?? td("nav.dashboard");
-  const roleBadge = ROLE_BADGE[role] ?? ROLE_BADGE["clinic-admin"];
+  const roleColor = ROLE_COLORS[role] ?? ROLE_COLORS["clinic-admin"];
+  const roleLabel = td(`roles.${role}`);
 
   const handleLocaleChange = (locale: string) => {
     router.replace(pathname, { locale });
@@ -123,9 +124,9 @@ export function Topbar({ onMobileMenuToggle }: TopbarProps) {
         {/* Role badge + avatar */}
         <div className="flex items-center gap-2 pl-2 border-l border-white/10">
           <span
-            className={`hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${roleBadge.color}`}
+            className={`hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${roleColor}`}
           >
-            {roleBadge.label}
+            {roleLabel}
           </span>
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple to-sky flex items-center justify-center text-white text-xs font-bold">
             {avatarInitials}

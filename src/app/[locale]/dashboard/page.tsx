@@ -15,6 +15,10 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations, useLocale } from "next-intl";
+import {
+  BarChart, Bar, AreaChart, Area,
+  XAxis, Tooltip, ResponsiveContainer,
+} from "recharts";
 import appointmentsData from "@/data/appointments.json";
 import patientsData from "@/data/patients.json";
 import clinicStats from "@/data/clinicStats.json";
@@ -35,8 +39,31 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 };
 
+interface TooltipProps { active?: boolean; payload?: { value: number }[]; label?: string; }
+
+function VisitsTooltip({ active, payload, label }: TooltipProps) {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="bg-ink-light border border-white/10 rounded-xl px-3 py-2 shadow-xl">
+      <p className="text-ink-muted text-[10px] mb-0.5">{label}</p>
+      <p className="text-white text-sm font-bold">{payload[0].value}</p>
+    </div>
+  );
+}
+
+function RevenueTooltip({ active, payload, label }: TooltipProps) {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="bg-ink-light border border-white/10 rounded-xl px-3 py-2 shadow-xl">
+      <p className="text-ink-muted text-[10px] mb-0.5">{label}</p>
+      <p className="text-white text-sm font-bold">{(payload[0].value / 1_000_000).toFixed(1)}M UZS</p>
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   const t = useTranslations("dashboard");
+  const ts = useTranslations("settings");
   const locale = useLocale();
   const jsLocale = LOCALE_MAP[locale] ?? "en-US";
 
@@ -128,11 +155,23 @@ export default function DashboardPage() {
     );
   }, [jsLocale]);
 
+  const confirmedCount = appointmentsData.filter((a) => a.status === "confirmed").length;
+  const pendingCount   = appointmentsData.filter((a) => a.status === "pending").length;
+  const completedCount = appointmentsData.filter((a) => a.status === "completed").length;
+  const progressTotal  = confirmedCount + pendingCount + completedCount || 1;
+
   const progressStats = [
-    { label: t("progressConfirmed"), count: 5, total: 8, color: "bg-sky" },
-    { label: t("progressPending"),   count: 2, total: 8, color: "bg-amber-400" },
-    { label: t("progressCompleted"), count: 1, total: 8, color: "bg-emerald-400" },
+    { label: t("progressConfirmed"), count: confirmedCount, total: progressTotal, color: "bg-sky" },
+    { label: t("progressPending"),   count: pendingCount,   total: progressTotal, color: "bg-amber-400" },
+    { label: t("progressCompleted"), count: completedCount, total: progressTotal, color: "bg-emerald-400" },
   ];
+
+  const weeklyChartData = clinicStats.weeklyVisits.map((d) => ({
+    day: ts(`days.${d.day}`),
+    visits: d.visits,
+  }));
+
+  const revenueChartData = clinicStats.revenueByMonth;
 
   return (
     <motion.div
@@ -197,6 +236,57 @@ export default function DashboardPage() {
             </motion.div>
           );
         })}
+      </motion.div>
+
+      {/* Charts */}
+      <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Weekly Visits */}
+        <div className="bg-ink-light border border-white/8 rounded-2xl p-5">
+          <h2 className="text-white font-semibold mb-4">{t("weeklyVisits")}</h2>
+          <ResponsiveContainer width="100%" height={180}>
+            <BarChart data={weeklyChartData} barSize={24}>
+              <XAxis
+                dataKey="day"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: "#4A4A6A", fontSize: 11 }}
+              />
+              <Tooltip content={<VisitsTooltip />} cursor={{ fill: "rgba(255,255,255,0.04)" }} />
+              <Bar dataKey="visits" fill="#7C3AED" radius={[6, 6, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Revenue Trend */}
+        <div className="bg-ink-light border border-white/8 rounded-2xl p-5">
+          <h2 className="text-white font-semibold mb-4">{t("revenueTrend")}</h2>
+          <ResponsiveContainer width="100%" height={180}>
+            <AreaChart data={revenueChartData}>
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#38BDF8" stopOpacity={0.25} />
+                  <stop offset="100%" stopColor="#38BDF8" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <XAxis
+                dataKey="month"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: "#4A4A6A", fontSize: 11 }}
+              />
+              <Tooltip content={<RevenueTooltip />} cursor={{ stroke: "rgba(255,255,255,0.08)", strokeWidth: 1 }} />
+              <Area
+                type="monotone"
+                dataKey="value"
+                stroke="#38BDF8"
+                strokeWidth={2}
+                fill="url(#skyGrad)"
+                dot={false}
+                activeDot={{ r: 4, fill: "#38BDF8", stroke: "#1C1C2E", strokeWidth: 2 }}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
       </motion.div>
 
       {/* Main content grid */}

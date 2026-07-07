@@ -20,7 +20,11 @@
     "status": "Status",
     "actions": "Actions",
     "noData": "No data found",
-    "total": "Total"
+    "total": "Total",
+    "showing": "Showing",
+    "of": "of",
+    "records": "records",
+    "prev": "Prev"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -442,13 +446,19 @@
     "recentPatients": "Recent Patients",
     "todaySchedule": "Today's Schedule",
     "weeklyVisits": "Weekly Visits",
+    "revenueTrend": "Revenue Trend",
     "allClinics": "All Clinics",
     "superAdminOnly": "This page is for Super Admin only",
     "roles": {
       "super-admin": "Super Admin",
       "clinic-admin": "Clinic Admin",
-      "doctor": "Doctor"
+      "doctor": "Doctor",
+      "nurse": "Nurse",
+      "pharmacist": "Pharmacist",
+      "lab-tech": "Lab Tech",
+      "receptionist": "Receptionist"
     },
+    "crmTagline": "CRM System",
     "switchRole": "Switch Role (Demo)",
     "live": "Live",
     "viewAll": "View all",

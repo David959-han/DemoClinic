@@ -20,7 +20,11 @@
     "status": "Holat",
     "actions": "Amallar",
     "noData": "Ma'lumot topilmadi",
-    "total": "Jami"
+    "total": "Jami",
+    "showing": "Ko'rsatilmoqda",
+    "of": "dan",
+    "records": "yozuv",
+    "prev": "Oldingi"
   },
   "nav": {
     "dashboard": "Boshqaruv",
@@ -442,13 +446,19 @@
     "recentPatients": "So'nggi bemorlar",
     "todaySchedule": "Bugungi jadval",
     "weeklyVisits": "Haftalik tashriflar",
+    "revenueTrend": "Daromad trendi",
     "allClinics": "Barcha klinikalar",
     "superAdminOnly": "Bu sahifa faqat Super Admin uchun",
     "roles": {
       "super-admin": "Super Admin",
       "clinic-admin": "Klinika Admin",
-      "doctor": "Shifokor"
+      "doctor": "Shifokor",
+      "nurse": "Hamshira",
+      "pharmacist": "Farmatsevt",
+      "lab-tech": "Lab Texnik",
+      "receptionist": "Resepshnist"
     },
+    "crmTagline": "CRM Tizimi",
     "switchRole": "Rol almashtirish (Demo)",
     "live": "Jonli",
     "viewAll": "Barchasini ko'rish",

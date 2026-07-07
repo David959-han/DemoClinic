@@ -1,11 +1,12 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
 import { useToast } from "@/components/ui/Toast";
 import {
   X, CreditCard, TrendingUp, Clock, AlertCircle,
   CheckCircle, FileText, User, CalendarDays,
+  ChevronLeft, ChevronRight,
 } from "lucide-react";
 import rawInvoicesData from "@/data/invoices.json";
 
@@ -27,13 +28,19 @@ const MONTHS: Record<string, string[]> = {
 const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.05 } } };
 const rowVariants = { hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0 } };
 
+const PAGE_SIZE = 10;
+
 export default function BillingPage() {
   const t = useTranslations("billing");
+  const tc = useTranslations("common");
   const locale = useLocale();
   const { toast } = useToast();
   const [invoices, setInvoices] = useState<Invoice[]>(initialInvoices);
   const [statusTab, setStatusTab] = useState("all");
   const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => { setCurrentPage(1); }, [statusTab]);
 
   const STATUS_CONFIG: Record<string, { label: string; color: string; dot: string; icon: typeof CheckCircle }> = {
     paid:      { label: t("status.paid"),      color: "bg-emerald-400/20 text-emerald-400", dot: "bg-emerald-400", icon: CheckCircle },
@@ -65,6 +72,9 @@ export default function BillingPage() {
     if (statusTab === "all") return invoices;
     return invoices.filter((i) => i.status === statusTab);
   }, [invoices, statusTab]);
+
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const paginated  = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   const totals = useMemo(() => {
     const total = invoices.reduce((s, i) => s + i.amount, 0);
@@ -157,7 +167,7 @@ export default function BillingPage() {
                   </td>
                 </tr>
               ) : (
-                filtered.map((invoice) => {
+                paginated.map((invoice) => {
                   const status = STATUS_CONFIG[invoice.status] ?? STATUS_CONFIG.pending;
                   return (
                     <motion.tr
@@ -205,6 +215,46 @@ export default function BillingPage() {
           </table>
         </div>
       </motion.div>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between px-4 py-3 bg-ink-light border border-white/8 rounded-2xl">
+          <p className="text-ink-muted text-xs">
+            {tc("showing")} {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filtered.length)} {tc("of")} {filtered.length} {tc("records")}
+          </p>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 text-ink-muted hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1)
+              .filter((p) => totalPages <= 5 || Math.abs(p - currentPage) <= 2)
+              .map((page) => (
+                <button
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  className={`w-8 h-8 flex items-center justify-center rounded-lg text-xs font-medium transition-colors ${
+                    page === currentPage
+                      ? "bg-purple text-white"
+                      : "bg-white/5 text-ink-muted hover:bg-white/10"
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+            <button
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+              className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 text-ink-muted hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Invoice Detail Modal */}
       <AnimatePresence>

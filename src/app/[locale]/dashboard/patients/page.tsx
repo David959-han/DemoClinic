@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useToast } from "@/components/ui/Toast";
@@ -17,8 +17,11 @@ import {
   AlertTriangle,
   Eye,
   UserPlus,
-  CreditCard,
   Users,
+  Pencil,
+  Trash2,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import rawPatientsData from "@/data/patients.json";
 import { validateRequired, validateEmail, validatePhone, validateAge, validateMinLength } from "@/utils/validate";
@@ -93,6 +96,14 @@ export default function PatientsPage() {
     address: "",
   });
   const [patientErrors, setPatientErrors] = useState<Record<string, string>>({});
+  const PAGE_SIZE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+  useEffect(() => { setCurrentPage(1); }, [search, genderFilter, statusFilter]);
+
+  const [editPatient, setEditPatient] = useState<Patient | null>(null);
+  const [editForm, setEditForm] = useState({ name: "", phone: "", email: "", age: "", gender: "male", bloodType: "A+", address: "" });
+  const [editErrors, setEditErrors] = useState<Record<string, string>>({});
+  const [deleteTarget, setDeleteTarget] = useState<Patient | null>(null);
 
   const filtered = useMemo(() => {
     return patients.filter((p) => {
@@ -104,6 +115,9 @@ export default function PatientsPage() {
       return matchSearch && matchGender && matchStatus;
     });
   }, [patients, search, genderFilter, statusFilter]);
+
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const paginated  = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   const stats = useMemo(() => {
     const total = patients.length;
@@ -151,6 +165,49 @@ export default function PatientsPage() {
     setShowAddModal(false);
     setNewPatient({ name: "", phone: "", email: "", age: "", gender: "male", bloodType: "A+", address: "" });
     setPatientErrors({});
+  };
+
+  const handleEditOpen = (patient: Patient) => {
+    setEditPatient(patient);
+    setEditForm({
+      name: patient.name,
+      phone: patient.phone,
+      email: patient.email,
+      age: String(patient.age),
+      gender: patient.gender,
+      bloodType: patient.bloodType,
+      address: patient.address,
+    });
+    setEditErrors({});
+  };
+
+  const handleEditSave = () => {
+    const errs: Record<string, string> = {};
+    if (!validateRequired(editForm.name)) errs.name = t("errorRequired");
+    else if (!validateMinLength(editForm.name, 2)) errs.name = t("errorNameMin");
+    if (!validateRequired(editForm.phone)) errs.phone = t("errorRequired");
+    else if (!validatePhone(editForm.phone)) errs.phone = t("errorPhone");
+    if (editForm.email && !validateEmail(editForm.email)) errs.email = t("errorEmail");
+    if (editForm.age && !validateAge(parseInt(editForm.age))) errs.age = t("errorAge");
+    if (Object.keys(errs).length > 0) { setEditErrors(errs); return; }
+    setPatients((prev) =>
+      prev.map((p) =>
+        p.id === editPatient!.id
+          ? { ...p, ...editForm, age: parseInt(editForm.age) || p.age }
+          : p
+      )
+    );
+    toast(t("editedSuccess"));
+    setEditPatient(null);
+    setEditErrors({});
+  };
+
+  const handleDelete = () => {
+    if (!deleteTarget) return;
+    setPatients((prev) => prev.filter((p) => p.id !== deleteTarget.id));
+    toast(t("deletedSuccess"));
+    setDeleteTarget(null);
+    if (selectedPatient?.id === deleteTarget.id) setSelectedPatient(null);
   };
 
   return (
@@ -279,7 +336,7 @@ export default function PatientsPage() {
                   </td>
                 </tr>
               ) : (
-                filtered.map((patient, idx) => (
+                paginated.map((patient, idx) => (
                   <motion.tr
                     key={patient.id}
                     variants={rowVariants}
@@ -331,16 +388,29 @@ export default function PatientsPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedPatient(patient);
-                        }}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-white/5 hover:bg-purple/20 text-ink-muted hover:text-purple-light rounded-lg text-xs transition-all"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        {t("view")}
-                      </button>
+                      <div className="flex items-center justify-end gap-1">
+                        <button
+                          onClick={(e) => { e.stopPropagation(); setSelectedPatient(patient); }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white/5 hover:bg-purple/20 text-ink-muted hover:text-purple-light rounded-lg text-xs transition-all"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">{t("view")}</span>
+                        </button>
+                        <button
+                          onClick={(e) => { e.stopPropagation(); handleEditOpen(patient); }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white/5 hover:bg-amber-400/20 text-ink-muted hover:text-amber-400 rounded-lg text-xs transition-all"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">{tc("edit")}</span>
+                        </button>
+                        <button
+                          onClick={(e) => { e.stopPropagation(); setDeleteTarget(patient); }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white/5 hover:bg-red-400/20 text-ink-muted hover:text-red-400 rounded-lg text-xs transition-all"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">{tc("delete")}</span>
+                        </button>
+                      </div>
                     </td>
                   </motion.tr>
                 ))
@@ -348,6 +418,42 @@ export default function PatientsPage() {
             </tbody>
           </table>
         </div>
+        {totalPages > 1 && (
+          <div className="flex items-center justify-between px-4 py-3 border-t border-white/5">
+            <p className="text-ink-muted text-xs">
+              {tc("showing")} {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filtered.length)} {tc("of")} {filtered.length} {tc("records")}
+            </p>
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className="p-1.5 rounded-lg text-ink-muted hover:text-white hover:bg-white/5 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1)
+                .filter((p) => totalPages <= 5 || Math.abs(p - currentPage) <= 2)
+                .map((page) => (
+                  <button
+                    key={page}
+                    onClick={() => setCurrentPage(page)}
+                    className={`w-8 h-8 rounded-lg text-xs font-medium transition-all ${
+                      currentPage === page ? "bg-purple text-white" : "text-ink-muted hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+              <button
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+                className="p-1.5 rounded-lg text-ink-muted hover:text-white hover:bg-white/5 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
       </motion.div>
 
       {/* Detail Modal */}
@@ -450,9 +556,18 @@ export default function PatientsPage() {
                     <Calendar className="w-4 h-4" />
                     {t("nextAppointment")}
                   </button>
-                  <button className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-white/5 hover:bg-white/10 text-white text-sm font-medium rounded-xl transition-colors border border-white/10">
-                    <CreditCard className="w-4 h-4" />
-                    {tc("add")}
+                  <button
+                    onClick={() => { setSelectedPatient(null); handleEditOpen(selectedPatient!); }}
+                    className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-amber-400/10 hover:bg-amber-400/20 text-amber-400 text-sm font-medium rounded-xl transition-colors border border-amber-400/20"
+                  >
+                    <Pencil className="w-4 h-4" />
+                    {tc("edit")}
+                  </button>
+                  <button
+                    onClick={() => { setDeleteTarget(selectedPatient); setSelectedPatient(null); }}
+                    className="flex items-center justify-center gap-2 px-4 py-2.5 bg-red-400/10 hover:bg-red-400/20 text-red-400 text-sm font-medium rounded-xl transition-colors border border-red-400/20"
+                  >
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -559,6 +674,160 @@ export default function PatientsPage() {
                     {tc("save")}
                   </button>
                 </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Edit Patient Modal */}
+      <AnimatePresence>
+        {editPatient && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => { setEditPatient(null); setEditErrors({}); }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-ink-light border border-white/10 rounded-2xl w-full max-w-md"
+            >
+              <div className="flex items-center justify-between p-5 border-b border-white/5">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-amber-400/20 rounded-xl">
+                    <Pencil className="w-5 h-5 text-amber-400" />
+                  </div>
+                  <h2 className="text-white font-bold">{t("editPatient")}</h2>
+                </div>
+                <button
+                  onClick={() => { setEditPatient(null); setEditErrors({}); }}
+                  className="p-1.5 text-ink-muted hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="p-5 space-y-4">
+                <div className="grid grid-cols-1 gap-3">
+                  {[
+                    { key: "name", label: `${t("name")} *`, placeholder: t("name") },
+                    { key: "phone", label: `${t("phone")} *`, placeholder: "+998 90 123 45 67" },
+                    { key: "email", label: t("email"), placeholder: "email@example.com" },
+                    { key: "age", label: t("age"), placeholder: "25" },
+                    { key: "address", label: t("address"), placeholder: t("address") },
+                  ].map((field) => (
+                    <div key={field.key}>
+                      <label className="text-ink-muted text-xs font-medium block mb-1.5">{field.label}</label>
+                      <input
+                        value={editForm[field.key as keyof typeof editForm]}
+                        onChange={(e) => {
+                          setEditForm((prev) => ({ ...prev, [field.key]: e.target.value }));
+                          if (editErrors[field.key]) setEditErrors((prev) => ({ ...prev, [field.key]: "" }));
+                        }}
+                        placeholder={field.placeholder}
+                        className={`w-full bg-white/5 border rounded-xl px-3 py-2.5 text-white text-sm placeholder:text-ink-muted focus:outline-none transition-colors ${
+                          editErrors[field.key] ? "border-red-400/60 focus:border-red-400/80" : "border-white/8 focus:border-purple/50"
+                        }`}
+                      />
+                      {editErrors[field.key] && (
+                        <p className="text-red-400 text-xs mt-1">{editErrors[field.key]}</p>
+                      )}
+                    </div>
+                  ))}
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-ink-muted text-xs font-medium block mb-1.5">{t("gender")}</label>
+                      <select
+                        value={editForm.gender}
+                        onChange={(e) => setEditForm((prev) => ({ ...prev, gender: e.target.value }))}
+                        className="w-full bg-white/5 border border-white/8 rounded-xl px-3 py-2.5 text-white text-sm focus:outline-none focus:border-purple/50"
+                      >
+                        <option value="male">{t("male")}</option>
+                        <option value="female">{t("female")}</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-ink-muted text-xs font-medium block mb-1.5">{t("bloodType")}</label>
+                      <select
+                        value={editForm.bloodType}
+                        onChange={(e) => setEditForm((prev) => ({ ...prev, bloodType: e.target.value }))}
+                        className="w-full bg-white/5 border border-white/8 rounded-xl px-3 py-2.5 text-white text-sm focus:outline-none focus:border-purple/50"
+                      >
+                        {["A+","A-","B+","B-","AB+","AB-","O+","O-"].map((bt) => (
+                          <option key={bt} value={bt}>{bt}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-3 pt-2">
+                  <button
+                    onClick={() => { setEditPatient(null); setEditErrors({}); }}
+                    className="flex-1 py-2.5 bg-white/5 hover:bg-white/10 text-white text-sm font-medium rounded-xl transition-colors border border-white/10"
+                  >
+                    {tc("cancel")}
+                  </button>
+                  <button
+                    onClick={handleEditSave}
+                    className="flex-1 py-2.5 bg-amber-400 hover:bg-amber-500 text-ink text-sm font-bold rounded-xl transition-colors"
+                  >
+                    {tc("save")}
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Delete Confirmation Modal */}
+      <AnimatePresence>
+        {deleteTarget && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => setDeleteTarget(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-ink-light border border-white/10 rounded-2xl w-full max-w-sm p-6"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 bg-red-400/20 rounded-xl shrink-0">
+                  <Trash2 className="w-5 h-5 text-red-400" />
+                </div>
+                <div>
+                  <h2 className="text-white font-bold">{t("deletePatient")}</h2>
+                  <p className="text-ink-muted text-sm mt-0.5">
+                    <span className="text-white font-medium">{deleteTarget.name}</span>
+                  </p>
+                </div>
+              </div>
+              <p className="text-ink-muted text-sm mb-6">
+                {tc("confirm")}?
+              </p>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setDeleteTarget(null)}
+                  className="flex-1 py-2.5 bg-white/5 hover:bg-white/10 text-white text-sm font-medium rounded-xl transition-colors border border-white/10"
+                >
+                  {tc("cancel")}
+                </button>
+                <button
+                  onClick={handleDelete}
+                  className="flex-1 py-2.5 bg-red-500 hover:bg-red-600 text-white text-sm font-bold rounded-xl transition-colors"
+                >
+                  {tc("delete")}
+                </button>
               </div>
             </motion.div>
           </motion.div>

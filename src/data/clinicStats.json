@@ -6,5 +6,22 @@
   "monthlyRevenue": 4200000,
   "monthlyRevenueTrend": "+8%",
   "activeDoctors": 8,
-  "totalDoctors": 10
+  "totalDoctors": 10,
+  "weeklyVisits": [
+    { "day": "mo", "visits": 42 },
+    { "day": "tu", "visits": 58 },
+    { "day": "we", "visits": 51 },
+    { "day": "th", "visits": 67 },
+    { "day": "fr", "visits": 73 },
+    { "day": "sa", "visits": 38 },
+    { "day": "su", "visits": 19 }
+  ],
+  "revenueByMonth": [
+    { "month": "Feb", "value": 2800000 },
+    { "month": "Mar", "value": 3100000 },
+    { "month": "Apr", "value": 2950000 },
+    { "month": "May", "value": 3600000 },
+    { "month": "Jun", "value": 3900000 },
+    { "month": "Jul", "value": 4200000 }
+  ]
 }

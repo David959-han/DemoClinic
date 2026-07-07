@@ -20,7 +20,11 @@
     "status": "الحالة",
     "actions": "الإجراءات",
     "noData": "لا توجد بيانات",
-    "total": "الإجمالي"
+    "total": "الإجمالي",
+    "showing": "عرض",
+    "of": "من",
+    "records": "سجل",
+    "prev": "السابق"
   },
   "nav": {
     "dashboard": "لوحة التحكم",
@@ -442,13 +446,19 @@
     "recentPatients": "المرضى الأخيرون",
     "todaySchedule": "جدول اليوم",
     "weeklyVisits": "الزيارات الأسبوعية",
+    "revenueTrend": "اتجاه الإيرادات",
     "allClinics": "جميع العيادات",
     "superAdminOnly": "هذه الصفحة للمسؤول العام فقط",
     "roles": {
       "super-admin": "المسؤول العام",
       "clinic-admin": "مسؤول العيادة",
-      "doctor": "طبيب"
+      "doctor": "طبيب",
+      "nurse": "ممرضة",
+      "pharmacist": "صيدلاني",
+      "lab-tech": "فني مختبر",
+      "receptionist": "موظف استقبال"
     },
+    "crmTagline": "نظام CRM",
     "switchRole": "تبديل الدور (تجريبي)",
     "live": "مباشر",
     "viewAll": "عرض الكل",
