@@ -208,9 +208,9 @@ export function HeroSection() {
                 {/* Table rows */}
                 <div className="space-y-1.5">
                   {[
-                    { name: "Alisher K.", doctor: "Dr. Mahmudov", statusKey: "demoStatus0", color: "bg-sky/20 text-sky" },
-                    { name: "Nodira H.", doctor: "Dr. Yusupova", statusKey: "demoStatus1", color: "bg-amber-400/20 text-amber-400" },
-                    { name: "Sardor T.", doctor: "Dr. Rashidov", statusKey: "demoStatus2", color: "bg-emerald-400/20 text-emerald-400" },
+                    { name: "Ahmad R.", doctor: "Dr. Al-Khalidi", statusKey: "demoStatus0", color: "bg-sky/20 text-sky" },
+                    { name: "Fatima Z.", doctor: "Dr. Al-Amri", statusKey: "demoStatus1", color: "bg-amber-400/20 text-amber-400" },
+                    { name: "Khalid S.", doctor: "Dr. Al-Rashid", statusKey: "demoStatus2", color: "bg-emerald-400/20 text-emerald-400" },
                   ].map((row, i) => (
                     <div key={i} className="flex items-center gap-2 bg-ink/40 rounded-xl px-3 py-2">
                       <div className="w-6 h-6 rounded-lg bg-purple/20 shrink-0" />

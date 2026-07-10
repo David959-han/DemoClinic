@@ -56,7 +56,7 @@ function RevenueTooltip({ active, payload, label }: TooltipProps) {
   return (
     <div className="bg-ink-light border border-white/10 rounded-xl px-3 py-2 shadow-xl">
       <p className="text-ink-muted text-[10px] mb-0.5">{label}</p>
-      <p className="text-white text-sm font-bold">{(payload[0].value / 1_000_000).toFixed(1)}M UZS</p>
+      <p className="text-white text-sm font-bold">${(payload[0].value / 1_000).toFixed(0)}K USD</p>
     </div>
   );
 }

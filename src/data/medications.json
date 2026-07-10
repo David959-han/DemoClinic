@@ -1,14 +1,14 @@
 [
-  {"id":"MED001","name":"Amoksitsillin 500mg","category":"Antibiotik","stock":245,"unit":"kapsul","unitPrice":1500,"supplier":"PharmCo Uz","expiryDate":"2026-12-15","status":"in-stock"},
-  {"id":"MED002","name":"Ibuprofen 400mg","category":"Og'riq qoldiruvchi","stock":18,"unit":"tabletka","unitPrice":800,"supplier":"MedPlus","expiryDate":"2026-09-30","status":"low-stock"},
-  {"id":"MED003","name":"Metformin 850mg","category":"Diabet","stock":0,"unit":"tabletka","unitPrice":1200,"supplier":"HealthCare","expiryDate":"2027-03-10","status":"out-of-stock"},
-  {"id":"MED004","name":"Omeprazol 20mg","category":"Oshqozon","stock":312,"unit":"kapsul","unitPrice":950,"supplier":"PharmCo Uz","expiryDate":"2027-01-20","status":"in-stock"},
-  {"id":"MED005","name":"Vitamin D3 1000IU","category":"Vitamin","stock":15,"unit":"tabletka","unitPrice":2500,"supplier":"VitaLife","expiryDate":"2026-08-01","status":"low-stock"},
-  {"id":"MED006","name":"Loratadin 10mg","category":"Allergiya","stock":178,"unit":"tabletka","unitPrice":600,"supplier":"MedPlus","expiryDate":"2027-06-15","status":"in-stock"},
-  {"id":"MED007","name":"Azitromitsin 500mg","category":"Antibiotik","stock":89,"unit":"tabletka","unitPrice":2200,"supplier":"PharmCo Uz","expiryDate":"2026-11-30","status":"in-stock"},
-  {"id":"MED008","name":"Lisinopril 10mg","category":"Yurak","stock":7,"unit":"tabletka","unitPrice":1800,"supplier":"CardioMed","expiryDate":"2026-07-15","status":"low-stock"},
-  {"id":"MED009","name":"Paratsetamol 500mg","category":"Og'riq qoldiruvchi","stock":520,"unit":"tabletka","unitPrice":400,"supplier":"HealthCare","expiryDate":"2027-09-01","status":"in-stock"},
-  {"id":"MED010","name":"Insulin Glargine","category":"Diabet","stock":0,"unit":"qalam","unitPrice":85000,"supplier":"DiabetCare","expiryDate":"2026-10-20","status":"out-of-stock"},
-  {"id":"MED011","name":"Atorvastatin 20mg","category":"Yurak","stock":234,"unit":"tabletka","unitPrice":3200,"supplier":"CardioMed","expiryDate":"2027-04-10","status":"in-stock"},
-  {"id":"MED012","name":"Ambroksol 30mg","category":"Nafas","stock":12,"unit":"tabletka","unitPrice":700,"supplier":"RespiCare","expiryDate":"2026-09-01","status":"low-stock"}
+  {"id":"MED001","name":"Amoxicillin 500mg","category":"Antibiotic","stock":245,"unit":"capsule","unitPrice":1.20,"supplier":"PharmCo Arabia","expiryDate":"2026-12-15","status":"in-stock"},
+  {"id":"MED002","name":"Ibuprofen 400mg","category":"Analgesic","stock":18,"unit":"tablet","unitPrice":0.65,"supplier":"MedPlus Gulf","expiryDate":"2026-09-30","status":"low-stock"},
+  {"id":"MED003","name":"Metformin 850mg","category":"Diabetes","stock":0,"unit":"tablet","unitPrice":0.95,"supplier":"Gulf Healthcare","expiryDate":"2027-03-10","status":"out-of-stock"},
+  {"id":"MED004","name":"Omeprazole 20mg","category":"Gastric","stock":312,"unit":"capsule","unitPrice":0.75,"supplier":"PharmCo Arabia","expiryDate":"2027-01-20","status":"in-stock"},
+  {"id":"MED005","name":"Vitamin D3 1000IU","category":"Vitamin","stock":15,"unit":"tablet","unitPrice":1.95,"supplier":"VitaLife ME","expiryDate":"2026-08-01","status":"low-stock"},
+  {"id":"MED006","name":"Loratadine 10mg","category":"Allergy","stock":178,"unit":"tablet","unitPrice":0.50,"supplier":"MedPlus Gulf","expiryDate":"2027-06-15","status":"in-stock"},
+  {"id":"MED007","name":"Azithromycin 500mg","category":"Antibiotic","stock":89,"unit":"tablet","unitPrice":1.75,"supplier":"PharmCo Arabia","expiryDate":"2026-11-30","status":"in-stock"},
+  {"id":"MED008","name":"Lisinopril 10mg","category":"Cardiac","stock":7,"unit":"tablet","unitPrice":1.45,"supplier":"CardioMed Gulf","expiryDate":"2026-07-15","status":"low-stock"},
+  {"id":"MED009","name":"Paracetamol 500mg","category":"Analgesic","stock":520,"unit":"tablet","unitPrice":0.35,"supplier":"Gulf Healthcare","expiryDate":"2027-09-01","status":"in-stock"},
+  {"id":"MED010","name":"Insulin Glargine","category":"Diabetes","stock":0,"unit":"pen","unitPrice":65.00,"supplier":"DiabetCare Gulf","expiryDate":"2026-10-20","status":"out-of-stock"},
+  {"id":"MED011","name":"Atorvastatin 20mg","category":"Cardiac","stock":234,"unit":"tablet","unitPrice":2.50,"supplier":"CardioMed Gulf","expiryDate":"2027-04-10","status":"in-stock"},
+  {"id":"MED012","name":"Ambroxol 30mg","category":"Respiratory","stock":12,"unit":"tablet","unitPrice":0.55,"supplier":"RespiCare Gulf","expiryDate":"2026-09-01","status":"low-stock"}
 ]

@@ -59,7 +59,7 @@ export function ContactModal({ isOpen, onClose }: Props) {
                 </a>
 
                 <a
-                  href="mailto:support@democlinic.uz"
+                  href="mailto:support@democlinic.sa"
                   className="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/8 hover:border-purple/30 hover:bg-purple/10 transition-all group"
                 >
                   <div className="w-9 h-9 rounded-xl bg-purple/15 flex items-center justify-center shrink-0">
@@ -69,7 +69,7 @@ export function ContactModal({ isOpen, onClose }: Props) {
                     <p className="text-white text-sm font-semibold group-hover:text-purple-light transition-colors">
                       {t("email")}
                     </p>
-                    <p className="text-ink-muted text-xs">support@democlinic.uz</p>
+                    <p className="text-ink-muted text-xs">support@democlinic.sa</p>
                   </div>
                 </a>
 

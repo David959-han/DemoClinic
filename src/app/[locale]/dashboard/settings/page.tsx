@@ -20,17 +20,17 @@ const PROFILE_KEY = "profile_settings";
 
 const defaultClinic = {
   name: "DemoClinic",
-  address: "Toshkent, Chilonzor tumani",
-  phone: "+998 71 123 45 67",
-  email: "info@democlinic.uz",
+  address: "Riyadh, Al-Malaz District",
+  phone: "+966 11 123 45 67",
+  email: "info@democlinic.sa",
   workStart: "08:00",
   workEnd: "18:00",
   days: ["mo", "tu", "we", "th", "fr"],
 };
 
 const defaultProfile = {
-  fullName: "Dr. Jahongir Mahmudov",
-  email: "mahmudov@democlinic.uz",
+  fullName: "Dr. Ahmad Al-Khalidi",
+  email: "dr.khalidi@democlinic.sa",
   currentPassword: "",
   newPassword: "",
   confirmPassword: "",
@@ -140,7 +140,7 @@ export default function SettingsPage() {
                 <input
                   value={clinicForm.phone}
                   onChange={(e) => setClinicForm((p) => ({ ...p, phone: e.target.value }))}
-                  placeholder="+998 90 000 00 00"
+                  placeholder="+966 50 000 00 00"
                   className={inputClass}
                 />
               </div>

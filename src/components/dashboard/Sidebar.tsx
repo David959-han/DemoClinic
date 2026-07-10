@@ -275,7 +275,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
                   exit={{ opacity: 0 }}
                   className="flex-1 min-w-0"
                 >
-                  <p className="text-white text-xs font-medium truncate">Dr. Mahmudov</p>
+                  <p className="text-white text-xs font-medium truncate">Dr. Al-Khalidi</p>
                   <p className="text-ink-muted text-[10px] truncate capitalize">
                     {t(`roles.${role}`)}
                   </p>
@@ -418,7 +418,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
               <User className="w-4 h-4 text-white" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-white text-xs font-medium truncate">Dr. Mahmudov</p>
+              <p className="text-white text-xs font-medium truncate">Dr. Al-Khalidi</p>
               <p className="text-ink-muted text-[10px] truncate capitalize">
                 {t(`roles.${role}`)}
               </p>

@@ -611,7 +611,7 @@ export default function PatientsPage() {
                 <div className="grid grid-cols-1 gap-3">
                   {[
                     { key: "name", label: `${t("name")} *`, placeholder: t("name") },
-                    { key: "phone", label: `${t("phone")} *`, placeholder: "+998 90 123 45 67" },
+                    { key: "phone", label: `${t("phone")} *`, placeholder: "+966 50 000 00 00" },
                     { key: "email", label: t("email"), placeholder: "email@example.com" },
                     { key: "age", label: t("age"), placeholder: "25" },
                     { key: "address", label: t("address"), placeholder: t("address") },
@@ -715,7 +715,7 @@ export default function PatientsPage() {
                 <div className="grid grid-cols-1 gap-3">
                   {[
                     { key: "name", label: `${t("name")} *`, placeholder: t("name") },
-                    { key: "phone", label: `${t("phone")} *`, placeholder: "+998 90 123 45 67" },
+                    { key: "phone", label: `${t("phone")} *`, placeholder: "+966 50 000 00 00" },
                     { key: "email", label: t("email"), placeholder: "email@example.com" },
                     { key: "age", label: t("age"), placeholder: "25" },
                     { key: "address", label: t("address"), placeholder: t("address") },
