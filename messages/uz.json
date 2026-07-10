@@ -71,14 +71,14 @@
   "marquee": {
     "item1": "HIPAA & GDPR Muvofiq",
     "item2": "Real-time Dashboard",
-    "item3": "O'zbek · English · العربية",
-    "item4": "Payme & Click Integratsiya",
+    "item3": "Arab · English · Ko'p tillik",
+    "item4": "Mada & STC Pay Integratsiyasi",
     "item5": "SMS & WhatsApp Eslatma",
     "item6": "Multi-Tenant Arxitektura",
     "item7": "API-First Dizayn",
     "item8": "Elektron Retsept (EHR)",
     "item9": "99.9% Ishlash Vaqti",
-    "item10": "O'zbekiston uchun yaratilgan"
+    "item10": "Arab klinikalar uchun yaratilgan"
   },
   "stats": {
     "badge": "Haqiqiy raqamlar",
@@ -117,7 +117,7 @@
       "3": {
         "tag": "Billing",
         "title": "Tezkor To'lov & POS",
-        "desc": "Payme, Click, Uzcard, Humo va naqd to'lovlar. Avtomatik kvitansiya va moliyaviy hisobotlar."
+        "desc": "Mada, STC Pay, Apple Pay va naqd to'lovlar. Avtomatik kvitansiya va moliyaviy hisobotlar."
       },
       "4": {
         "tag": "Analytics",
@@ -257,25 +257,25 @@
     "badge": "Mijozlar fikri",
     "title": "Ular nima",
     "titleHighlight": "deydi?",
-    "subtitle": "O'zbekistonning yetakchi klinikalari allaqachon DemoClinic bilan ishlayapti.",
+    "subtitle": "Arab dunyosining yetakchi klinikalari allaqachon DemoClinic bilan ishlayapti.",
     "items": {
       "0": {
-        "name": "Dr. Alisher Karimov",
-        "role": "Kardiolog, Toshkent Yurak Markazi",
+        "name": "Dr. Ahmad Al-Khalidi",
+        "role": "Kardiolog, King Fahad Hospital",
         "tag": "EHR tizimi",
         "quote": "DemoClinic bizning klinikamizni butunlay o'zgartirdi. EHR tizimi tufayli men bemorga ko'proq vaqt ajrata olaman. Qog'oz ish 80% kamaydi."
       },
       "1": {
-        "name": "Nodira Hasanova",
-        "role": "Klinika Direktori, MedPlus",
+        "name": "Mona Al-Amri",
+        "role": "Klinika Direktori, Al-Nour Clinics",
         "tag": "Multi-tenant",
         "quote": "3 ta filialimizni bitta paneldan boshqarishim mumkin. Multi-tenant arxitektura — bu biznes uchun eng muhim xususiyat. Daromadimiz 35% oshdi."
       },
       "2": {
-        "name": "Jahongir Toshmatov",
-        "role": "Bosh vrach, Salomatlik Klinikasi",
+        "name": "Khalid Al-Mansour",
+        "role": "Bosh vrach, Al-Shifaa Center",
         "tag": "Navbat tizimi",
-        "quote": "Navbat tizimi bemorlarimizni xursand qildi. Kutish vaqti 40% qisqardi. SMS eslatmalar tufayli kelmagan bemorlar deyarli yo'qoldi."
+        "quote": "Navbat tizimi bemorlarimizni xursand qildi. Kutish vaqti 40% qisqardi. WhatsApp eslatmalar tufayli kelmagan bemorlar deyarli yo'qoldi."
       }
     }
   },
@@ -288,7 +288,7 @@
     "popular": "Eng mashhur",
     "getStarted": "Boshlash",
     "included": "Nimalar kiradi:",
-    "bottomNote": "Barcha narxlar USD da. O'zbekiston bozori uchun alohida narxlar mavjud.",
+    "bottomNote": "Barcha narxlar USD da. Korporativ narxlar uchun biz bilan bog'laning.",
     "contact": "Bog'laning",
     "plans": {
       "0": {
@@ -362,7 +362,7 @@
     "description": "Zamonaviy klinikalar uchun Multi-SaaS CRM tizimi.",
     "copyright": "Barcha huquqlar himoyalangan.",
     "systemStatus": "Barcha tizimlar ishlayapti",
-    "madeIn": "O'zbekistonda yaratilgan",
+    "madeIn": "Sog'liqni saqlash SaaS tizimi",
     "cat0": "Mahsulot",
     "cat1": "Kompaniya",
     "cat2": "Yordam",
@@ -612,6 +612,21 @@
     "patientUnit": "bemor",
     "workSchedule": "Ish jadvali"
   },
+  "reports": {
+    "title": "Hisobotlar va Tahlillar",
+    "subtitle": "Klinika statistikasi va samaradorlik ko'rsatkichlari",
+    "comingSoon": "Tez kunda",
+    "comingSoonDesc": "Klinikangiz uchun kengaytirilgan hisobotlar va aqlli tahlillar. Bu bo'lim keyingi yangilanishda bo'ladi.",
+    "kpi0": "Jami oylik daromad",
+    "kpi1": "Yangi bemorlar ulushi",
+    "kpi2": "O'rtacha kutish vaqti",
+    "kpi3": "Bemor mamnuniyati",
+    "planned0": "Oylik daromad hisoboti",
+    "planned1": "Shifokor samaradorligi tahlili",
+    "planned2": "Bemorlar statistikasi",
+    "planned3": "Dorixona inventar hisoboti",
+    "planned4": "Navbatlar tahlili"
+  },
   "settings": {
     "title": "Sozlamalar",
     "subtitle": "Klinika va profil sozlamalari",
@@ -805,7 +820,7 @@
     "markAllRead": "Barchasini o'qildi",
     "empty": "Bildirishnomalar yo'q",
     "n0title": "Yaqinlashayotgan navbat",
-    "n0body": "Alisher Xasanovning navbati 30 daqiqadan keyin",
+    "n0body": "Ahmad Al-Rashidining navbati 30 daqiqadan keyin",
     "n1title": "Dori zaxirasi kam",
     "n1body": "3 ta dori zaxirasi tugayapti",
     "n2title": "Lab natijasi tayyor",

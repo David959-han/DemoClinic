@@ -612,6 +612,21 @@
     "patientUnit": "patients",
     "workSchedule": "Work schedule"
   },
+  "reports": {
+    "title": "Reports & Analytics",
+    "subtitle": "Clinic statistics and performance indicators",
+    "comingSoon": "Coming Soon",
+    "comingSoonDesc": "Advanced reports and smart analytics for your clinic. This section will be available in the next update.",
+    "kpi0": "Total Monthly Revenue",
+    "kpi1": "New Patient Rate",
+    "kpi2": "Average Wait Time",
+    "kpi3": "Patient Satisfaction",
+    "planned0": "Monthly Revenue Report",
+    "planned1": "Doctor Performance Analysis",
+    "planned2": "Patient Statistics",
+    "planned3": "Pharmacy Inventory Report",
+    "planned4": "Appointment Analysis"
+  },
   "settings": {
     "title": "Settings",
     "subtitle": "Clinic and profile settings",
