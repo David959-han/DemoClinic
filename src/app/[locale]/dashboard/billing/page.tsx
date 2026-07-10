@@ -2,6 +2,8 @@
 import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
+import { useCalendar } from "@/context/CalendarContext";
+import { formatDate } from "@/utils/dateFormat";
 import { useToast } from "@/components/ui/Toast";
 import {
   X, CreditCard, TrendingUp, Clock, AlertCircle,
@@ -19,12 +21,6 @@ type Invoice = {
 
 const initialInvoices: Invoice[] = rawInvoicesData as Invoice[];
 
-const MONTHS: Record<string, string[]> = {
-  uz: ["Yan","Feb","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"],
-  en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
-  ar: ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
-};
-
 const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.05 } } };
 const rowVariants = { hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0 } };
 
@@ -35,6 +31,7 @@ export default function BillingPage() {
   const tc = useTranslations("common");
   const locale = useLocale();
   const { toast } = useToast();
+  const { calendarType } = useCalendar();
   const [invoices, setInvoices] = useState<Invoice[]>(initialInvoices);
   const [statusTab, setStatusTab] = useState("all");
   const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);
@@ -50,20 +47,14 @@ export default function BillingPage() {
   };
 
   const METHOD_LABELS: Record<string, string> = {
-    payme: t("methods.payme"),
-    click: t("methods.click"),
+    mada: t("methods.mada"),
+    stcpay: t("methods.stcpay"),
     cash: t("methods.cash"),
     card: t("methods.card"),
     insurance: t("methods.insurance"),
   };
 
-  const formatDate = (d: string) => {
-    const date = new Date(d + "T00:00:00");
-    const day = date.getDate().toString().padStart(2, "0");
-    const month = (MONTHS[locale] ?? MONTHS.en)[date.getMonth()];
-    const year = date.getFullYear();
-    return `${day} ${month} ${year}`;
-  };
+  const fmt = (d: string) => formatDate(d, locale, calendarType);
 
   const formatAmount = (amount: number) =>
     `${amount.toLocaleString("ru-RU")} ${t("currencyUnit")}`;
@@ -186,8 +177,8 @@ export default function BillingPage() {
                       <td className="px-4 py-3 hidden md:table-cell">
                         <span className="text-white text-sm font-semibold">{formatAmount(invoice.amount)}</span>
                       </td>
-                      <td className="px-4 py-3 text-ink-muted text-sm hidden sm:table-cell">{formatDate(invoice.date)}</td>
-                      <td className="px-4 py-3 text-ink-muted text-sm hidden lg:table-cell">{formatDate(invoice.dueDate)}</td>
+                      <td className="px-4 py-3 text-ink-muted text-sm hidden sm:table-cell">{fmt(invoice.date)}</td>
+                      <td className="px-4 py-3 text-ink-muted text-sm hidden lg:table-cell">{fmt(invoice.dueDate)}</td>
                       <td className="px-4 py-3 hidden lg:table-cell">
                         <span className="text-ink-muted text-sm">
                           {invoice.paymentMethod ? METHOD_LABELS[invoice.paymentMethod] ?? invoice.paymentMethod : "—"}
@@ -300,14 +291,14 @@ export default function BillingPage() {
                       <CalendarDays className="w-3.5 h-3.5 text-ink-muted" />
                       <p className="text-ink-muted text-[10px] font-medium uppercase tracking-wider">{t("date")}</p>
                     </div>
-                    <p className="text-white text-sm font-medium">{formatDate(selectedInvoice.date)}</p>
+                    <p className="text-white text-sm font-medium">{fmt(selectedInvoice.date)}</p>
                   </div>
                   <div className="bg-white/3 rounded-xl p-3 border border-white/5">
                     <div className="flex items-center gap-1.5 mb-1">
                       <CalendarDays className="w-3.5 h-3.5 text-ink-muted" />
                       <p className="text-ink-muted text-[10px] font-medium uppercase tracking-wider">{t("columnDueDate")}</p>
                     </div>
-                    <p className="text-white text-sm font-medium">{formatDate(selectedInvoice.dueDate)}</p>
+                    <p className="text-white text-sm font-medium">{fmt(selectedInvoice.dueDate)}</p>
                   </div>
                   <div className="bg-white/3 rounded-xl p-3 border border-white/5">
                     <div className="flex items-center gap-1.5 mb-1">

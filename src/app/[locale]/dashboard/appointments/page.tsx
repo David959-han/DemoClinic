@@ -2,6 +2,9 @@
 import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
+import { useCalendar } from "@/context/CalendarContext";
+import { formatDate } from "@/utils/dateFormat";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { useToast } from "@/components/ui/Toast";
 import {
   Search, Plus, X, Calendar, Clock,
@@ -31,12 +34,6 @@ type Appointment = {
 const initialAppointments: Appointment[] = rawAppointmentsData as Appointment[];
 const STATUS_TABS = ["all", "pending", "confirmed", "completed", "cancelled"];
 
-const MONTHS: Record<string, string[]> = {
-  uz: ["Yan","Feb","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"],
-  en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
-  ar: ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
-};
-
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.06 } },
@@ -48,6 +45,7 @@ export default function AppointmentsPage() {
   const tc = useTranslations("common");
   const locale = useLocale();
   const { toast } = useToast();
+  const { calendarType } = useCalendar();
 
   const STATUS_CONFIG: Record<string, { label: string; color: string; dot: string }> = {
     pending:   { label: t("status.pending"),   color: "bg-amber-400/20 text-amber-400", dot: "bg-amber-400" },
@@ -125,12 +123,18 @@ export default function AppointmentsPage() {
     setApptErrors({});
   };
 
-  const formatDate = (d: string) => {
-    const date = new Date(d + "T00:00:00");
-    const day = date.getDate().toString().padStart(2, "0");
-    const month = (MONTHS[locale] ?? MONTHS.en)[date.getMonth()];
-    const year = date.getFullYear();
-    return `${day} ${month} ${year}`;
+  const fmt = (d: string) => formatDate(d, locale, calendarType);
+
+  const buildReminderMsg = (appt: Appointment) => {
+    const patient = rawPatientsData.find((p) => p.id === appt.patientId);
+    const dateStr = fmt(appt.date);
+    if (locale === "ar") {
+      return `مرحباً ${appt.patientName}، نود تذكيركم بموعدكم مع ${appt.doctorName} بتاريخ ${dateStr} الساعة ${appt.time}.`;
+    }
+    if (locale === "uz") {
+      return `Hurmatli ${appt.patientName}, ${dateStr} soat ${appt.time} da ${appt.doctorName} bilan uchrashuvingiz bor.`;
+    }
+    return `Hello ${appt.patientName}, reminder: appointment with ${appt.doctorName} on ${dateStr} at ${appt.time}.`;
   };
 
   const tabLabel = (tab: string) =>
@@ -221,7 +225,7 @@ export default function AppointmentsPage() {
                     <div className="flex items-center gap-4 mt-2 flex-wrap">
                       <div className="flex items-center gap-1.5 text-ink-muted text-xs">
                         <Calendar className="w-3.5 h-3.5" />
-                        {formatDate(appt.date)}
+                        {fmt(appt.date)}
                       </div>
                       <div className="flex items-center gap-1.5 text-ink-muted text-xs">
                         <Clock className="w-3.5 h-3.5" />
@@ -237,6 +241,15 @@ export default function AppointmentsPage() {
                           <span className="truncate max-w-[200px]">{appt.notes}</span>
                         </div>
                       )}
+                      {(() => {
+                        const patient = rawPatientsData.find((p) => p.id === appt.patientId);
+                        return patient?.phone ? (
+                          <WhatsAppButton
+                            phone={patient.phone}
+                            message={buildReminderMsg(appt)}
+                          />
+                        ) : null;
+                      })()}
                     </div>
                   </div>
                 </div>

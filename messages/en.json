@@ -71,14 +71,14 @@
   "marquee": {
     "item1": "HIPAA & GDPR Compliant",
     "item2": "Real-time Dashboard",
-    "item3": "Uzbek · English · العربية",
-    "item4": "Payme & Click Integration",
+    "item3": "Arabic · English · Multilingual",
+    "item4": "Mada & STC Pay Integration",
     "item5": "SMS & WhatsApp Reminders",
     "item6": "Multi-Tenant Architecture",
     "item7": "API-First Design",
     "item8": "Electronic Health Records",
     "item9": "99.9% Uptime",
-    "item10": "Built for Uzbekistan"
+    "item10": "Built for Arab Clinics"
   },
   "stats": {
     "badge": "Real numbers",
@@ -257,25 +257,25 @@
     "badge": "Client testimonials",
     "title": "What do",
     "titleHighlight": "they say?",
-    "subtitle": "Leading clinics in Uzbekistan are already working with DemoClinic.",
+    "subtitle": "Leading clinics across the Arab world are already working with DemoClinic.",
     "items": {
       "0": {
-        "name": "Dr. Alisher Karimov",
-        "role": "Cardiologist, Tashkent Heart Center",
+        "name": "Dr. Ahmad Al-Khalidi",
+        "role": "Cardiologist, King Fahad Hospital",
         "tag": "EHR System",
         "quote": "DemoClinic completely transformed our clinic. Thanks to the EHR system, I can dedicate more time to patients. Paperwork reduced by 80%."
       },
       "1": {
-        "name": "Nodira Hasanova",
-        "role": "Clinic Director, MedPlus",
+        "name": "Mona Al-Amri",
+        "role": "Clinic Director, Al-Nour Clinics",
         "tag": "Multi-tenant",
         "quote": "I can manage 3 branches from one panel. Multi-tenant architecture is the most important feature for business. Our revenue increased by 35%."
       },
       "2": {
-        "name": "Jahongir Toshmatov",
-        "role": "Chief Doctor, Salomatlik Clinic",
+        "name": "Khalid Al-Mansour",
+        "role": "Chief Doctor, Al-Shifaa Center",
         "tag": "Appointment System",
-        "quote": "The appointment system delighted our patients. Waiting time reduced by 40%. No-shows almost disappeared thanks to SMS reminders."
+        "quote": "The appointment system delighted our patients. Waiting time reduced by 40%. No-shows almost disappeared thanks to WhatsApp reminders."
       }
     }
   },
@@ -288,7 +288,7 @@
     "popular": "Most Popular",
     "getStarted": "Get Started",
     "included": "What's included:",
-    "bottomNote": "All prices in USD. Special pricing available for Uzbekistan market.",
+    "bottomNote": "All prices in USD. Contact us for custom enterprise pricing.",
     "contact": "Contact us",
     "plans": {
       "0": {
@@ -362,7 +362,7 @@
     "description": "Multi-SaaS CRM system for modern clinics.",
     "copyright": "All rights reserved.",
     "systemStatus": "All systems operational",
-    "madeIn": "Made in Uzbekistan",
+    "madeIn": "Healthcare SaaS System",
     "cat0": "Product",
     "cat1": "Company",
     "cat2": "Support",
@@ -664,8 +664,8 @@
     },
     "methods": {
       "cash": "Cash",
-      "payme": "Payme",
-      "click": "Click",
+      "mada": "Mada",
+      "stcpay": "STC Pay",
       "card": "Card",
       "insurance": "Insurance"
     },
@@ -805,15 +805,27 @@
     "markAllRead": "Mark all as read",
     "empty": "No notifications",
     "n0title": "Upcoming appointment",
-    "n0body": "Alisher Xasanov's appointment in 30 minutes",
+    "n0body": "Ahmad Al-Rashidi's appointment in 30 minutes",
     "n1title": "Low stock alert",
     "n1body": "3 medications are running low",
     "n2title": "Lab result ready",
     "n2body": "LAB001 test result is available",
     "n3title": "New patient registered",
-    "n3body": "Kamola Yusupova registered via reception",
+    "n3body": "Fatima Al-Zahra registered via reception",
     "n4title": "Overdue payment",
     "n4body": "Invoice INV-005 payment is overdue"
+  },
+  "whatsapp": {
+    "send": "Send Reminder",
+    "openChat": "Open Chat",
+    "channels": "Notification Channels",
+    "channelWhatsapp": "WhatsApp",
+    "channelSms": "SMS",
+    "channelEmail": "Email"
+  },
+  "topbar": {
+    "gregorian": "Gregorian",
+    "hijri": "Hijri"
   },
   "contact": {
     "title": "Contact Support",

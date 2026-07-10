@@ -2,7 +2,9 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Plus, FlaskConical, Clock, CheckCircle2, Loader2, X, TrendingUp, TrendingDown, Minus } from "lucide-react";
-import { useTranslations, useMessages } from "next-intl";
+import { useTranslations, useMessages, useLocale } from "next-intl";
+import { useCalendar } from "@/context/CalendarContext";
+import { formatDate } from "@/utils/dateFormat";
 import { useRole } from "@/components/dashboard/RoleContext";
 import { useToast } from "@/components/ui/Toast";
 import labData from "@/data/labResults.json";
@@ -26,6 +28,8 @@ export default function LabPage() {
   const tName = (s: string) => testNamesMap[s] ?? s;
   const tCat  = (s: string) => categoriesMap[s] ?? s;
   const tRes  = (s: string) => resultNamesMap[s] ?? s;
+  const locale = useLocale();
+  const { calendarType } = useCalendar();
   const { role } = useRole();
   const { toast } = useToast();
   const [search, setSearch] = useState("");
@@ -179,11 +183,11 @@ export default function LabPage() {
                   </div>
                   <div>
                     <p className="text-ink-muted">{t("requestDate")}</p>
-                    <p className="text-white">{lab.requestDate}</p>
+                    <p className="text-white">{formatDate(lab.requestDate, locale, calendarType)}</p>
                   </div>
                   <div>
                     <p className="text-ink-muted">{t("statusLabel")}</p>
-                    <p className="text-white">{lab.completedDate ?? "—"}</p>
+                    <p className="text-white">{lab.completedDate ? formatDate(lab.completedDate, locale, calendarType) : "—"}</p>
                   </div>
                 </div>
                 {lab.status === "completed" && (

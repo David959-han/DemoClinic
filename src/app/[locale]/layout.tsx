@@ -5,6 +5,7 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { ToastProvider } from "@/components/ui/Toast";
+import { CalendarProvider } from "@/context/CalendarContext";
 import "../globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -12,23 +13,23 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: {
-    default: "DemoClinic — Klinika Boshqaruv Tizimi",
+    default: "DemoClinic — Clinic Management System",
     template: "%s | DemoClinic",
   },
-  description: "Zamonaviy multi-tenant SaaS klinika CRM tizimi. Bemorlar, navbatlar, to'lovlar — hamma narsa bir joyda. 3 tilda: O'zbekcha, English, Arabic.",
-  keywords: ["clinic crm", "medical software", "klinika tizimi", "hospital management", "saas"],
+  description: "Multi-tenant SaaS clinic CRM. Patients, appointments, billing — all in one place. Available in Arabic, English, and Uzbek.",
+  keywords: ["clinic crm", "medical software", "hospital management", "saas", "arabic clinic", "healthcare system"],
   authors: [{ name: "DemoClinic" }],
   openGraph: {
-    title: "DemoClinic — Klinika Boshqaruv Tizimi",
-    description: "Zamonaviy multi-tenant SaaS klinika CRM. Bemorlardan to'lovgacha hamma narsa bir joyda.",
+    title: "DemoClinic — Clinic Management System",
+    description: "Multi-tenant SaaS clinic CRM for the Arab world. Patients to payments — everything in one place.",
     type: "website",
-    locale: "uz_UZ",
+    locale: "ar_SA",
     siteName: "DemoClinic",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DemoClinic — Klinika Boshqaruv Tizimi",
-    description: "Zamonaviy multi-tenant SaaS klinika CRM.",
+    title: "DemoClinic — Clinic Management System",
+    description: "Multi-tenant SaaS clinic CRM. Arabic, English, multilingual.",
   },
   robots: { index: true, follow: true },
 };
@@ -53,7 +54,9 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <NextIntlClientProvider messages={messages}>
           <ToastProvider>
-            {children}
+            <CalendarProvider>
+              {children}
+            </CalendarProvider>
           </ToastProvider>
         </NextIntlClientProvider>
       </body>

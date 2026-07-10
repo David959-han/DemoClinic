@@ -2,6 +2,8 @@
 import { motion } from "framer-motion";
 import { Lock, Building2, Users, Stethoscope, TrendingUp, CheckCircle, XCircle } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
+import { useCalendar } from "@/context/CalendarContext";
+import { formatDate } from "@/utils/dateFormat";
 import { useRole } from "@/components/dashboard/RoleContext";
 import rawClinicsData from "@/data/clinics.json";
 
@@ -22,25 +24,14 @@ const PLAN_CONFIG: Record<string, { label: string; color: string }> = {
 const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.07 } } };
 const itemVariants = { hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0 } };
 
-const MONTHS: Record<string, string[]> = {
-  uz: ["Yan","Feb","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"],
-  en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
-  ar: ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
-};
-
 export default function AdminPage() {
   const t = useTranslations("admin");
   const locale = useLocale();
   const { role } = useRole();
+  const { calendarType } = useCalendar();
 
   const formatAmount = (n: number) => `${n.toLocaleString("ru-RU")} ${t("currencyUnit")}`;
-  const formatDate = (d: string) => {
-    const date = new Date(d + "T00:00:00");
-    const day = date.getDate().toString().padStart(2, "0");
-    const month = (MONTHS[locale] ?? MONTHS.en)[date.getMonth()];
-    const year = date.getFullYear();
-    return `${day} ${month} ${year}`;
-  };
+  const fmt = (d: string) => formatDate(d, locale, calendarType);
 
   if (role !== "super-admin") {
     return (
@@ -175,7 +166,7 @@ export default function AdminPage() {
                         {clinic.status === "active" ? t("statusActive") : t("statusInactive")}
                       </span>
                     </td>
-                    <td className="px-4 py-4 text-ink-muted text-sm hidden xl:table-cell">{formatDate(clinic.joinedDate)}</td>
+                    <td className="px-4 py-4 text-ink-muted text-sm hidden xl:table-cell">{fmt(clinic.joinedDate)}</td>
                   </motion.tr>
                 );
               })}

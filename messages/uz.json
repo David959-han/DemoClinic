@@ -664,8 +664,8 @@
     },
     "methods": {
       "cash": "Naqd",
-      "payme": "Payme",
-      "click": "Click",
+      "mada": "Mada",
+      "stcpay": "STC Pay",
       "card": "Karta",
       "insurance": "Sug'urta"
     },
@@ -814,6 +814,18 @@
     "n3body": "Kamola Yusupova resepshn orqali ro'yxatdan o'tdi",
     "n4title": "To'lov muddati o'tdi",
     "n4body": "INV-005 schyot to'lov muddati o'tib ketdi"
+  },
+  "whatsapp": {
+    "send": "Eslatma yuborish",
+    "openChat": "Chatni ochish",
+    "channels": "Bildirishnoma kanallari",
+    "channelWhatsapp": "WhatsApp",
+    "channelSms": "SMS",
+    "channelEmail": "Email"
+  },
+  "topbar": {
+    "gregorian": "Milodiy",
+    "hijri": "Hijriy"
   },
   "contact": {
     "title": "Qo'llab-quvvatlash",

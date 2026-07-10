@@ -44,6 +44,11 @@ export default function PharmacyPage() {
     return { total: meds.length, lowStock, outOfStock, totalValue };
   }, [meds]);
 
+  const categories = useMemo(
+    () => [...new Set(meds.map((m) => m.category))].sort(),
+    [meds]
+  );
+
   const filtered = useMemo(() => {
     return meds.filter((m) => {
       const matchSearch =
@@ -168,7 +173,7 @@ export default function PharmacyPage() {
           />
         </div>
         <div className="flex gap-1.5 flex-wrap">
-          {["all", "Antibiotik", "Og'riq qoldiruvchi", "Diabet", "Yurak", "Vitamin"].map((cat) => (
+          {["all", ...categories].map((cat) => (
             <button key={cat} onClick={() => setCategory(cat)}
               className={`px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                 category === cat ? "bg-purple text-white" : "bg-ink-light border border-white/8 text-ink-muted hover:text-white"

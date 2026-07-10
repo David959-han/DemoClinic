@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations, useLocale } from "next-intl";
+import { useCalendar } from "@/context/CalendarContext";
+import { formatDateShort } from "@/utils/dateFormat";
 import {
   BarChart, Bar, AreaChart, Area,
   XAxis, Tooltip, ResponsiveContainer,
@@ -66,6 +68,7 @@ export default function DashboardPage() {
   const ts = useTranslations("settings");
   const locale = useLocale();
   const jsLocale = LOCALE_MAP[locale] ?? "en-US";
+  const { calendarType } = useCalendar();
 
   const STATUS_CONFIG = {
     pending:   { label: t("status.pending"),   color: "bg-amber-400/20 text-amber-400",   dot: "bg-amber-400" },
@@ -138,9 +141,7 @@ export default function DashboardPage() {
     .sort((a, b) => new Date(b.lastVisit).getTime() - new Date(a.lastVisit).getTime())
     .slice(0, 4);
 
-  const formatDate = (dateStr: string) => {
-    return new Date(dateStr).toLocaleDateString(jsLocale, { day: "2-digit", month: "short" });
-  };
+  const formatDate = (dateStr: string) => formatDateShort(dateStr, locale, calendarType);
 
   // Client-only: avoids SSR/client hydration mismatch with date formatting
   const [currentDate, setCurrentDate] = useState("");

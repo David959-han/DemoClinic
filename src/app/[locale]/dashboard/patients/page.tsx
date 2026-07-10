@@ -1,7 +1,10 @@
 "use client";
 import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
+import { useCalendar } from "@/context/CalendarContext";
+import { formatDate } from "@/utils/dateFormat";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { useToast } from "@/components/ui/Toast";
 import {
   Search,
@@ -67,17 +70,10 @@ const AVATAR_COLORS = [
   "bg-indigo-600",
 ];
 
-function formatDate(dateStr: string | null) {
-  if (!dateStr) return "—";
-  return new Date(dateStr).toLocaleDateString("uz-UZ", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  });
-}
-
 export default function PatientsPage() {
   const t = useTranslations("patients");
+  const locale = useLocale();
+  const { calendarType } = useCalendar();
   const tc = useTranslations("common");
   const { toast } = useToast();
   const [patients, setPatients] = useState<Patient[]>(initialPatients);
@@ -369,7 +365,7 @@ export default function PatientsPage() {
                       <span className="text-sky text-sm font-semibold">{patient.bloodType}</span>
                     </td>
                     <td className="px-4 py-3 text-ink-muted text-sm hidden lg:table-cell">
-                      {formatDate(patient.lastVisit)}
+                      {formatDate(patient.lastVisit, locale, calendarType)}
                     </td>
                     <td className="px-4 py-3">
                       <span
@@ -513,9 +509,9 @@ export default function PatientsPage() {
                     { icon: Phone, label: t("phone"), value: selectedPatient.phone },
                     { icon: Mail, label: t("email"), value: selectedPatient.email },
                     { icon: MapPin, label: t("address"), value: selectedPatient.address },
-                    { icon: Calendar, label: t("birthDate"), value: formatDate(selectedPatient.birthDate) },
+                    { icon: Calendar, label: t("birthDate"), value: formatDate(selectedPatient.birthDate, locale, calendarType) },
                     { icon: Activity, label: t("totalVisits"), value: `${selectedPatient.totalVisits}` },
-                    { icon: Calendar, label: t("lastVisit"), value: formatDate(selectedPatient.lastVisit) },
+                    { icon: Calendar, label: t("lastVisit"), value: formatDate(selectedPatient.lastVisit, locale, calendarType) },
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
@@ -556,6 +552,11 @@ export default function PatientsPage() {
                     <Calendar className="w-4 h-4" />
                     {t("nextAppointment")}
                   </button>
+                  <WhatsAppButton
+                    phone={selectedPatient!.phone}
+                    size="md"
+                    className="flex-1 justify-center"
+                  />
                   <button
                     onClick={() => { setSelectedPatient(null); handleEditOpen(selectedPatient!); }}
                     className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-amber-400/10 hover:bg-amber-400/20 text-amber-400 text-sm font-medium rounded-xl transition-colors border border-amber-400/20"

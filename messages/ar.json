@@ -664,8 +664,8 @@
     },
     "methods": {
       "cash": "نقداً",
-      "payme": "Mada",
-      "click": "STC Pay",
+      "mada": "مدى",
+      "stcpay": "STC Pay",
       "card": "بطاقة",
       "insurance": "تأمين"
     },
@@ -814,6 +814,18 @@
     "n3body": "فاطمة الزهراء سجلت عبر الاستقبال",
     "n4title": "دفعة متأخرة",
     "n4body": "تأخر سداد الفاتورة INV-005"
+  },
+  "whatsapp": {
+    "send": "إرسال تذكير",
+    "openChat": "فتح المحادثة",
+    "channels": "قنوات الإشعارات",
+    "channelWhatsapp": "واتساب",
+    "channelSms": "SMS",
+    "channelEmail": "البريد الإلكتروني"
+  },
+  "topbar": {
+    "gregorian": "ميلادي",
+    "hijri": "هجري"
   },
   "contact": {
     "title": "الدعم الفني",

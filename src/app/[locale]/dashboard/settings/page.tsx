@@ -38,11 +38,15 @@ const defaultProfile = {
 
 export default function SettingsPage() {
   const t = useTranslations("settings");
+  const tw = useTranslations("whatsapp");
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<Tab>("clinic");
   const [saving, setSaving] = useState(false);
   const [clinicForm, setClinicForm] = useState(defaultClinic);
   const [profileForm, setProfileForm] = useState(defaultProfile);
+  const [notifWhatsapp, setNotifWhatsapp] = useState(true);
+  const [notifSms, setNotifSms] = useState(false);
+  const [notifEmail, setNotifEmail] = useState(true);
 
   useEffect(() => {
     try {
@@ -53,8 +57,19 @@ export default function SettingsPage() {
         const p = JSON.parse(savedProfile);
         setProfileForm((prev) => ({ ...prev, fullName: p.fullName, email: p.email }));
       }
+      const savedNotif = localStorage.getItem("notif_channels");
+      if (savedNotif) {
+        const n = JSON.parse(savedNotif);
+        setNotifWhatsapp(n.whatsapp ?? true);
+        setNotifSms(n.sms ?? false);
+        setNotifEmail(n.email ?? true);
+      }
     } catch {}
   }, []);
+
+  const saveNotifChannels = (wa: boolean, sms: boolean, email: boolean) => {
+    localStorage.setItem("notif_channels", JSON.stringify({ whatsapp: wa, sms, email }));
+  };
 
   const handleSave = async () => {
     if (activeTab === "profile") {
@@ -190,6 +205,38 @@ export default function SettingsPage() {
                   >
                     {t(`days.${key}`)}
                   </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-t border-white/8 pt-5">
+              <label className={labelClass}>{tw("channels")}</label>
+              <div className="space-y-3">
+                {(
+                  [
+                    { key: "whatsapp", label: tw("channelWhatsapp"), value: notifWhatsapp, color: "emerald", set: (v: boolean) => { setNotifWhatsapp(v); saveNotifChannels(v, notifSms, notifEmail); } },
+                    { key: "sms",      label: tw("channelSms"),      value: notifSms,      color: "sky",     set: (v: boolean) => { setNotifSms(v);      saveNotifChannels(notifWhatsapp, v, notifEmail); } },
+                    { key: "email",    label: tw("channelEmail"),     value: notifEmail,    color: "purple",  set: (v: boolean) => { setNotifEmail(v);     saveNotifChannels(notifWhatsapp, notifSms, v); } },
+                  ] as const
+                ).map(({ key, label, value, color, set }) => (
+                  <div key={key} className="flex items-center justify-between bg-white/3 border border-white/6 rounded-xl px-4 py-3">
+                    <span className="text-sm text-white">{label}</span>
+                    <button
+                      type="button"
+                      onClick={() => set(!value)}
+                      className={`relative w-11 h-6 rounded-full transition-colors duration-200 ${
+                        value
+                          ? color === "emerald" ? "bg-emerald-500" : color === "sky" ? "bg-sky" : "bg-purple"
+                          : "bg-white/10"
+                      }`}
+                    >
+                      <span
+                        className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200 ${
+                          value ? "translate-x-5" : "translate-x-0"
+                        }`}
+                      />
+                    </button>
+                  </div>
                 ))}
               </div>
             </div>
