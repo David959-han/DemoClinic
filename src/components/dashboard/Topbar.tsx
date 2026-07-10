@@ -107,32 +107,30 @@ export function Topbar({ onMobileMenuToggle }: TopbarProps) {
           </span>
         </button>
 
-        {/* Hijri/Gregorian toggle — only in Arabic */}
-        {currentLocale === "ar" && (
-          <div className="flex items-center bg-white/5 border border-white/10 rounded-lg overflow-hidden">
-            <button
-              onClick={() => calendarType !== "gregorian" && toggleCalendar()}
-              className={`px-2.5 py-1 text-xs font-medium transition-all ${
-                calendarType === "gregorian"
-                  ? "bg-white/15 text-white"
-                  : "text-ink-muted hover:text-white"
-              }`}
-            >
-              {tt("gregorian")}
-            </button>
-            <span className="text-white/20 text-xs select-none">|</span>
-            <button
-              onClick={() => calendarType !== "hijri" && toggleCalendar()}
-              className={`px-2.5 py-1 text-xs font-medium transition-all ${
-                calendarType === "hijri"
-                  ? "bg-white/15 text-white"
-                  : "text-ink-muted hover:text-white"
-              }`}
-            >
-              {tt("hijri")}
-            </button>
-          </div>
-        )}
+        {/* Hijri/Gregorian toggle — all locales */}
+        <div className="flex items-center bg-white/5 border border-white/10 rounded-lg overflow-hidden">
+          <button
+            onClick={() => calendarType !== "gregorian" && toggleCalendar()}
+            className={`px-2.5 py-1 text-xs font-medium transition-all ${
+              calendarType === "gregorian"
+                ? "bg-white/15 text-white"
+                : "text-ink-muted hover:text-white"
+            }`}
+          >
+            {tt("gregorian")}
+          </button>
+          <span className="text-white/20 text-xs select-none">|</span>
+          <button
+            onClick={() => calendarType !== "hijri" && toggleCalendar()}
+            className={`px-2.5 py-1 text-xs font-medium transition-all ${
+              calendarType === "hijri"
+                ? "bg-white/15 text-white"
+                : "text-ink-muted hover:text-white"
+            }`}
+          >
+            {tt("hijri")}
+          </button>
+        </div>
 
         {/* Locale switcher */}
         <div className="flex items-center gap-0.5 bg-white/5 rounded-lg p-0.5">
