@@ -146,15 +146,17 @@ export default function DashboardPage() {
   // Client-only: avoids SSR/client hydration mismatch with date formatting
   const [currentDate, setCurrentDate] = useState("");
   useEffect(() => {
-    setCurrentDate(
-      new Date().toLocaleDateString(jsLocale, {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    );
-  }, [jsLocale]);
+    const today = new Date();
+    const opts: Intl.DateTimeFormatOptions = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+    if (calendarType === "hijri") {
+      const hijriLocale = locale === "ar" ? "ar-SA-u-ca-islamic-civil" : "en-US-u-ca-islamic-civil";
+      setCurrentDate(new Intl.DateTimeFormat(hijriLocale, opts).format(today));
+    } else {
+      // Force Gregorian explicitly to avoid ar-SA browser default to Islamic
+      const gregLocale = locale === "ar" ? "ar-SA-u-ca-gregory" : jsLocale;
+      setCurrentDate(new Intl.DateTimeFormat(gregLocale, opts).format(today));
+    }
+  }, [jsLocale, calendarType, locale]);
 
   const confirmedCount = appointmentsData.filter((a) => a.status === "confirmed").length;
   const pendingCount   = appointmentsData.filter((a) => a.status === "pending").length;
