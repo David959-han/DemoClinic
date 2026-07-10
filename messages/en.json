@@ -117,7 +117,7 @@
       "3": {
         "tag": "Billing",
         "title": "Fast Payment & POS",
-        "desc": "Payme, Click, Uzcard, Humo and cash payments. Automatic receipts and financial reports."
+        "desc": "Mada, STC Pay, Apple Pay and cash payments. Automatic receipts and financial reports."
       },
       "4": {
         "tag": "Analytics",
@@ -127,7 +127,7 @@
       "5": {
         "tag": "Multi-tenant",
         "title": "Multilingual & Multi-branch",
-        "desc": "Uzbek, English, Arabic. Multi-tenant: multiple clinics operate independently in one system."
+        "desc": "Arabic, English, multilingual. Multi-tenant: multiple clinics operate independently in one system."
       }
     }
   },
@@ -466,12 +466,12 @@
     "vsLastWeek": "vs last week",
     "vsLastMonth": "vs last month",
     "availability": "availability",
-    "som": "UZS",
+    "som": "USD",
     "yearsOld": "y.o.",
     "minLabel": "min",
     "todayStatus": "Today's status",
     "countSuffix": "",
-    "doctorName": "Dr. Mahmudov",
+    "doctorName": "Dr. Al-Khalidi",
     "status": {
       "pending": "Pending",
       "confirmed": "Confirmed",
@@ -680,7 +680,7 @@
     "noDataHint": "Change filter",
     "paidConfirmed": "Paid",
     "markedSuccess": "Payment marked successfully",
-    "currencyUnit": "UZS"
+    "currencyUnit": "USD"
   },
   "pharmacy": {
     "title": "Pharmacy",
@@ -706,7 +706,7 @@
     "noData": "No medications found",
     "noDataHint": "Try a different search",
     "comingSoon": "Add medication feature coming soon",
-    "currencyUnit": "UZS",
+    "currencyUnit": "USD",
     "editMedication": "Edit Medication",
     "deleteConfirm": "Are you sure you want to delete this medication?",
     "addedSuccess": "Medication added successfully",
@@ -798,7 +798,7 @@
     "columnJoined": "Joined",
     "statusActive": "Active",
     "statusInactive": "Inactive",
-    "currencyUnit": "UZS"
+    "currencyUnit": "USD"
   },
   "notifications": {
     "title": "Notifications",
